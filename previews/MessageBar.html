@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit MessageBar preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><button class="ob-btn ob-btn--default" data-t="info">Info</button><button class="ob-btn ob-btn--default" data-t="warning">Warning</button><button class="ob-btn ob-btn--default" data-t="error">Error</button><button class="ob-btn ob-btn--default" data-t="success">Success</button></div><div id="m" style="display:grid;gap:4px"></div>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+var T={info:'Purchase requisition PR26.2383 has been submitted to workflow.',warning:'Budget check returned a warning for line 2.',error:'Workflow rejected: vendor is on hold.',success:'Operation completed.'};
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var t=b.getAttribute('data-t');O.message(document.getElementById('m'),t,T[t],{timeout:t==='error'?0:6000})}});
+O.message(document.getElementById('m'),'info',T.info);
+})();
+</script>
+
+</body></html>

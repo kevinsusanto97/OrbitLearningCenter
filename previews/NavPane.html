@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit NavPane preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div id="nav" class="ob-shell-nav" style="position:relative;display:flex;height:300px;align-items:stretch">
+<nav class="ob-gutter"><button class="ob-gutter__btn" data-nav-toggle aria-label="Expand navigation" data-tip="Expand navigation"><span data-icon="menu"></span></button><button class="ob-gutter__btn" aria-label="Home" data-tip="Home"><span data-icon="home"></span></button><button class="ob-gutter__btn" aria-label="Favorites" data-tip="Favorites"><span data-icon="star"></span></button><button class="ob-gutter__btn" aria-label="Recent" data-tip="Recent"><span data-icon="clock"></span></button><button class="ob-gutter__btn" aria-label="Workspaces" data-tip="Workspaces"><span data-icon="board"></span></button><button class="ob-gutter__btn" aria-pressed="true" aria-label="Modules" data-tip="Modules"><span data-icon="list"></span></button></nav>
+<div class="ob-navpane"><button class="ob-navpane__item" data-nav-toggle aria-label="Collapse navigation" style="border:0;background:none;font:inherit"><span data-icon="menu"></span></button><div class="ob-navpane__item"><span data-icon="home"></span>Home</div><div class="ob-navpane__item"><span data-icon="star"></span>Favorites<span data-icon="chev" class="chev"></span></div><div class="ob-navpane__item"><span data-icon="list"></span>Modules<span data-icon="chev" class="chev"></span></div><div class="ob-navpane__sub">Accounts payable</div><div class="ob-navpane__sub">Budgeting</div><div class="ob-navpane__sub" style="background:var(--surface-hover)">Procurement and sourcing</div></div>
+<div class="ob-modmenu" style="flex:1;margin-left:12px;box-shadow:var(--shadow-16);border-radius:var(--radius-lg);overflow:auto">
+<h4 data-section><span data-icon="chev"></span>Purchase requisitions</h4><a href="#">All purchase requisitions</a><a href="#">Purchase requisitions prepared by me</a>
+<h4 data-section><span data-icon="chev"></span>Purchase orders</h4><a href="#">All purchase orders</a><a href="#">Purchase order lines</a>
+<h4 data-section><span data-icon="chev"></span>Receiving products</h4><a href="#">Post product receipt</a><a href="#">Receipts list</a></div></div>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+O.navPane(document.getElementById('nav'));document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+})();
+</script>
+
+</body></html>

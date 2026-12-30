@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Menu preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<button class="ob-viewsel" id="v"><span id="vn">Standard view</span><span data-icon="chev"></span></button>
+<div class="ob-actionpane" style="display:inline-block;margin:0"><div class="ob-actionpane__bar"><button class="ob-cmd" id="wf"><span data-icon="flow"></span>Workflow<span data-icon="chev" class="dd"></span></button></div></div>
+<button class="ob-btn ob-btn--default" id="more">More options</button></div>
+<p style="color:var(--ink-secondary);margin:10px 0 0">Click, or focus and press ↓. Arrows move, Enter chooses, Esc closes.</p>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+var cur='Standard view';O.menu(document.getElementById('v'),function(){return [{heading:'Views'}].concat(['Standard view','My open requisitions','Rejected and drafts'].map(function(x){return{label:x,checked:x===cur,onSelect:function(){cur=x;document.getElementById('vn').textContent=x}}})).concat([{separator:true},{label:'Save as…'},{label:'Manage my views',disabled:true}])});
+O.menu(document.getElementById('wf'),[{label:'Submit'},{label:'Recall',disabled:true},{separator:true},{label:'View history'}]);
+O.menu(document.getElementById('more'),[{label:'Copy',hint:'Ctrl+C'},{label:'Export to Excel'},{label:'Delete',disabled:true}]);
+})();
+</script>
+
+</body></html>

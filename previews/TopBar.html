@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit TopBar preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<header class="ob-topbar" style="border-radius:var(--radius-md)">
+<button class="ob-topbar__waffle" aria-label="App launcher" data-tip="App launcher"><span data-icon="waffle"></span></button>
+<span class="ob-topbar__title">Orbit</span>
+<div class="ob-topbar__search"><div class="ob-search" id="ps"><span data-icon="search"></span><input placeholder="Search for a page" aria-label="Search for a page"></div></div>
+<div class="ob-topbar__right"><button class="ob-chip" id="co" data-tip="Legal entity">MA</button>
+<button class="ob-topbar__icon" id="bell" aria-label="Notifications" data-tip="Notifications"><span data-icon="bell"></span><span class="ob-badge">2</span></button>
+<button class="ob-topbar__icon" aria-label="Settings" data-tip="Settings"><span data-icon="gear"></span></button>
+<button class="ob-topbar__icon" aria-label="Help" data-tip="Help"><span data-icon="help"></span></button>
+<span class="ob-avatar" data-tip="Admin" data-tip-desc="Signed in">AD</span></div></header><p style="margin:10px 2px 0;color:var(--ink-secondary)">Type in the search, click MA or the bell, hover the icons.</p>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+var pages=['All purchase requisitions','All purchase orders','Purchase order lines','Post product receipt','Vendors'];var a=document.getElementById('ps'),i=a.querySelector('input');
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();if(!q){O.closePopup();return}var h=pages.filter(function(p){return p.toLowerCase().indexOf(q)>-1});O.openMenu(a,h.length?h.map(function(p){return{label:p,hint:'Page'}}):[{label:'No pages found',disabled:true}],{restoreFocus:false})});
+var co=document.getElementById('co');O.menu(co,function(){return [{heading:'Legal entity'}].concat(['MA','MB','MC'].map(function(c){return{label:c,checked:co.textContent===c,onSelect:function(){co.textContent=c}}}))},{align:'right'});
+O.menu(document.getElementById('bell'),[{heading:'Notifications'},{label:'PR26.2383 was rejected',hint:'2h'},{label:'PR26.2449 needs approval',hint:'1d'}],{align:'right'});
+})();
+</script>
+
+</body></html>

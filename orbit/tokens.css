@@ -1,0 +1,111 @@
+/* Orbit Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --brand: #bf4123; /* Theme accent. Top navigation bar fill, primary button fill, focused field border, active action-pane tab underline, selected-row check disc. White text on it is 5.3:1; 5.3:1 as text on surface. */
+  --brand-hover: #8b2f1a; /* Primary button hover and pressed-focus fill; also the hover tint of brand icons. */
+  --brand-pressed: #5e2011; /* Primary button pressed fill; deepest brand shade for text on brand tints. */
+  --brand-tint: #f3dcd7; /* Selected grid row background (with a 3px brand bar on the left edge). */
+  --brand-tint-soft: #f9edeb; /* Legal-entity (company) chip background in the top bar. */
+  --brand-tint-border: #edcbc3; /* Company chip border and user-initials avatar fill. */
+  --brand-text: #d7634d; /* Company chip label as measured in the source. 3.2:1 on brand-tint-soft: below 4.5:1 for 11px text. In Orbit set chip labels in brand (4.6:1) instead. */
+  --on-brand: #ffffff; /* Text and icons on brand and brand-hover (app title, top-bar icons, primary button label). */
+  --ink: #201f1e; /* Default text: body, grid cells, command labels, column headers, titles. 16.5:1 on surface, 15.7:1 on surface-canvas. */
+  --ink-strong: #11100f; /* Navigation pane icons on surface-gutter. */
+  --ink-secondary: #605e5c; /* Field labels above inputs, unfocused input border, secondary text. 6.5:1 on surface. */
+  --ink-placeholder: #79777f; /* Placeholder text in the top-bar search on surface-gutter (4.0:1, below 4.5:1: keep placeholders short and never the only label). */
+  --ink-disabled: #a19f9d; /* Disabled command labels and disabled flyout items (e.g. 'Create request for quotation' when not applicable). */
+  --surface: #ffffff; /* Cards, action pane, grid, inputs, flyouts. */
+  --surface-canvas: #faf9f8; /* Page background behind the action pane and form content. */
+  --surface-gutter: #f3f2f1; /* Left navigation gutter, right FactBox/filter gutter, top-bar search field fill. */
+  --surface-hover: #edebe9; /* Row hover, command button hover, nav item hover. */
+  --border-strong: #bebbb8; /* Scrollbar thumb, separators inside menus. */
+  --border: #e1dfdd; /* Dividers between flyout groups and panel sections. */
+  --grid-line: #d3d3d3; /* Grid outer border and the header bottom rule. Rows carry no horizontal rules. */
+  --link: #2266e3; /* Hyperlinked key fields in grids (e.g. the requisition number) that open the record. 5.2:1 on surface; 3.9:1 on brand-tint, so a selected row's link falls below 4.5:1 — keep the row bar and check disc as the selection cue. */
+  --link-hover: #164caf; /* Hyperlink hover and pressed. */
+  --success: #008a00; /* Approved / completed marks. 4.5:1 on surface: fine for icons and 12px text, always paired with the status word. */
+  --warning: #d83b01; /* Warnings and attention marks. Icon or bold text only. */
+  --danger: #a80000; /* Rejected / error marks (the x-circle beside an 'In review' row that failed), error text. 7.9:1 on surface. */
+  --info: #0167b0; /* Informational marks and message-bar icons. */
+  --warning-bg: #fff4ce; /* Warning message bar background. */
+  --danger-bg: #fde7e9; /* Error message bar background, invalid field background. */
+  --info-bg: #d3ebff; /* Info message bar background. */
+  --shadow-4: 0 0 2px rgba(0,0,0,0.12), 0px 2px 4px rgba(0,0,0,0.14); /* Action pane resting elevation, cards. */
+  --shadow-8: 0 0 2px rgba(0,0,0,0.12), 0px 4px 8px rgba(0,0,0,0.14); /* Tooltips, column-header callout, dropdowns. */
+  --shadow-16: 0 0 2px rgba(0,0,0,0.12), 0px 8px 16px rgba(0,0,0,0.14); /* Action-pane tab flyout, nav pane flyout. */
+  --shadow-64: 0 0 8px rgba(0,0,0,0.2), 0px 32px 64px rgba(0,0,0,0.24); /* Dialogs and slide-in panels. */
+}
+:root {
+  --space-0_5: 3.5px; /* Company chip side padding; tight icon gaps. */
+  --space-1: 7px; /* Command label gap, input side padding, action pane outer margin, tab spacing. */
+  --space-1_5: 10.5px; /* Nav icon right padding. */
+  --space-2: 14px; /* Gap between filter controls; group spacing in flyouts. */
+  --space-2_5: 18px; /* Page content left inset from the nav gutter (52px from the window edge). */
+  --space-4: 28px; /* Left padding of the top-bar search (room for the search glyph); flyout column gap. */
+  --radius-sm: 2px; /* Checkbox, small indicators. */
+  --radius-md: 4px; /* Inputs, buttons, company chip, top-bar search, grid cell focus. */
+  --radius-lg: 8px; /* Action pane container, flyouts, callouts. */
+  --radius-full: 9999px; /* Avatar, row-select disc. */
+  --h-topbar: 33px; /* Top navigation bar height. */
+  --h-commandbar: 28px; /* Action pane row height, command button height, nav icon cell height. */
+  --h-row: 24px; /* Grid row height (23px for the header row). */
+  --h-input: 21px; /* Text fields, lookups, top-bar search. */
+  --w-gutter: 34px; /* Collapsed left nav gutter and right FactBox gutter width. */
+  --h-avatar: 27px; /* User initials avatar diameter. */
+  --font-sans: "Segoe UI", "Segoe UI Web", Tahoma, system-ui, sans-serif;
+  --text-page-title: 600 22px/29px var(--font-sans); /* The list-page view name with its view-selector chevron. One per page. */
+  --text-app-title: 600 12px/33px var(--font-sans); /* Product name in the top bar, on-brand. */
+  --text-tab-label: 600 12px/28px var(--font-sans); /* Action-pane tabs (Purchase requisition, Financials, Options). */
+  --text-body: 400 12px/18px var(--font-sans); /* Grid cells, field values, command labels, form caption, menu items. */
+  --text-label: 600 11px/16.5px var(--font-sans); /* Field labels above inputs, in ink-secondary; flyout group headings in ink. */
+  --text-column-header: 600 11px/15px var(--font-sans); /* Grid column headers, truncated with an ellipsis. */
+  --text-chip: 600 11px/19px var(--font-sans); /* Legal-entity chip in the top bar. */
+}
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 29px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.app-title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 33px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.tab-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.column-header {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.chip {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 19px;
+  font-weight: 600;
+  letter-spacing: 0;
+}

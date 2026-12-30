@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit</title>
+<meta name="claude:search" content="Home page of the Orbit documentation site for an in-house ERP. Three large cards lead to the Design Guideline (tokens and UI components), the Brand Guideline (logo, colour, type, voice) and the Learning Center (SOPs and how-to guides per module). Warm white page with a brick-red orbit logo, written in Indonesian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Landing: one big title, three doors, each with its own small picture */
+.home{background:radial-gradient(1100px 520px at 90% -20%,#f8d6c8 0%,rgba(248,214,200,0) 60%),radial-gradient(800px 420px at 0% 0%,#fbeee4 0%,rgba(251,238,228,0) 70%),linear-gradient(#fdf8f5,#fff 70%);padding:clamp(40px,7vw,88px) 0 48px;position:relative;overflow:hidden}
+.home .inner{max-width:1180px;margin:0 auto}
+.home h1{font:700 clamp(38px,6vw,64px)/1.04 var(--f-head);letter-spacing:-.03em;margin:0 0 16px;max-width:14ch}
+.home p{font-size:18px;color:var(--ink2);max-width:56ch;margin:0}
+.ring{position:absolute;right:-120px;top:-140px;width:520px;height:520px;color:var(--brand);opacity:.12;pointer-events:none}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px 0 0}
+.door{display:grid;grid-template-rows:170px auto;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .15s ease-out,transform .15s ease-out}
+.door:hover{box-shadow:0 0 2px rgba(0,0,0,.12),0 16px 32px rgba(0,0,0,.10);transform:translateY(-2px)}
+.door__v{display:grid;place-items:center;background:var(--soft2);border-bottom:1px solid var(--line)}
+.door__v svg{width:100%;height:100%}
+.door__b{padding:18px 20px 20px;display:grid;gap:6px}
+.door__b h2{margin:0;font:700 22px/1.2 var(--f-head);letter-spacing:-.01em}
+.door__b p{margin:0;font-size:14.5px;color:var(--ink2)}
+.door__b span{font:600 14px var(--f-text);color:var(--brand);margin-top:6px}
+.meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:13.5px;color:var(--ink2)}
+@media (max-width:860px){.doors{grid-template-columns:minmax(0,1fr)}.door{grid-template-rows:140px auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="34.6" cy="13.4" r="6.5" fill="currentColor" style="stroke:var(--gap,#fff)" stroke-width="3.5"/></symbol></svg>
+<header class="hd">
+ <a class="logo" href="index.html" style="color:var(--brand)" aria-current="page"><svg><use href="#mk"/></svg><b style="color:var(--ink)">orbit</b></a>
+ <nav class="tabs" aria-label="Panduan"><a href="design.html">Design Guideline</a><a href="brand.html">Brand Guideline</a><a href="learning.html">Learning Center</a></nav>
+</header>
+<main>
+<section class="home">
+ <svg class="ring" style="--gap:transparent"><use href="#mk"/></svg>
+ <div class="inner">
+  <h1>Semua panduan Orbit di satu tempat</h1>
+  <p>Orbit adalah ERP ASPRO untuk Order to Cash, Procure to Pay, dan General Ledger. Pilih panduan sesuai pekerjaan Anda: membangun layar, menjaga tampilan brand, atau belajar memakai modul.</p>
+  <div class="doors">
+   <a class="door" href="design.html">
+    <div class="door__v"><svg viewBox="0 0 300 170" aria-hidden="true"><rect x="40" y="28" width="220" height="118" rx="8" fill="#fff" stroke="#e1dfdd"/><rect x="40" y="28" width="220" height="16" rx="8" fill="#bf4123"/><rect x="40" y="36" width="220" height="8" fill="#bf4123"/><rect x="52" y="54" width="70" height="8" rx="2" fill="#201f1e"/><rect x="200" y="53" width="48" height="12" rx="3" fill="#bf4123"/><g fill="#e1dfdd"><rect x="52" y="76" width="196" height="1"/><rect x="52" y="92" width="196" height="1"/><rect x="52" y="108" width="196" height="1"/><rect x="52" y="124" width="196" height="1"/></g><g fill="#a19f9d"><rect x="52" y="82" width="44" height="5" rx="2"/><rect x="52" y="98" width="52" height="5" rx="2"/><rect x="52" y="114" width="38" height="5" rx="2"/><rect x="198" y="82" width="50" height="5" rx="2"/><rect x="206" y="98" width="42" height="5" rx="2"/><rect x="190" y="114" width="58" height="5" rx="2"/></g><rect x="52" y="95" width="196" height="11" fill="#f3dcd7" opacity=".7"/></svg></div>
+    <div class="door__b"><h2>Design Guideline</h2><p>Token warna dan ukuran, 14 komponen dengan contoh hidup, dan aturan interaksi untuk membangun layar Orbit.</p><span>Untuk developer dan desainer UI</span></div>
+   </a>
+   <a class="door" href="brand.html">
+    <div class="door__v"><svg viewBox="0 0 300 170" aria-hidden="true"><svg x="58" y="49" width="72" height="72" style="color:#bf4123"><use href="#mk"/></svg><text x="138" y="103" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="44" letter-spacing="-1.5" fill="#201f1e">orbit</text><g><rect x="60" y="134" width="28" height="12" rx="3" fill="#bf4123"/><rect x="94" y="134" width="28" height="12" rx="3" fill="#8b2f1a"/><rect x="128" y="134" width="28" height="12" rx="3" fill="#f3dcd7"/><rect x="162" y="134" width="28" height="12" rx="3" fill="#201f1e"/><rect x="196" y="134" width="28" height="12" rx="3" fill="#f3f2f1" stroke="#e1dfdd"/></g></svg></div>
+    <div class="door__b"><h2>Brand Guideline</h2><p>Logo, warna brick, tipografi, ikon, voice dan tone, glosarium, serta contoh di login, dokumen cetak, dan email.</p><span>Untuk semua yang membuat materi Orbit</span></div>
+   </a>
+   <a class="door" href="learning.html">
+    <div class="door__v"><svg viewBox="0 0 300 170" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="30" width="160" height="112" rx="8" fill="#fff" stroke="#e1dfdd"/><circle cx="96" cy="58" r="10" fill="#bf4123"/><path d="M92 58l3 3 5-6" stroke="#fff" stroke-width="2"/><rect x="114" y="52" width="90" height="6" rx="2" fill="#201f1e" stroke="none"/><circle cx="96" cy="86" r="10" stroke="#bf4123" stroke-width="2"/><text x="96" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#bf4123" stroke="none">2</text><rect x="114" y="80" width="74" height="6" rx="2" fill="#a19f9d" stroke="none"/><circle cx="96" cy="114" r="10" stroke="#d1d1d1" stroke-width="2"/><text x="96" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#a19f9d" stroke="none">3</text><rect x="114" y="108" width="82" height="6" rx="2" fill="#d1d1d1" stroke="none"/></svg></div>
+    <div class="door__b"><h2>Learning Center</h2><p>SOP dan panduan langkah demi langkah memakai modul Orbit, disusun per proses bisnis untuk pengguna di setiap PT.</p><span>Untuk pengguna Orbit</span></div>
+   </a>
+  </div>
+  <div class="meta"><span>Design Guideline v1.0</span><span>Brand Guideline draf v0.1</span><span>Learning Center: kerangka, materi sedang disusun</span></div>
+ </div>
+</section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

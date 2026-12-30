@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Tooltip preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div class="ob-actionpane" style="display:inline-block"><div class="ob-actionpane__bar">
+<button class="ob-cmd ob-cmd--icon" aria-label="Refresh" data-tip="Refresh" data-tip-desc="Reload the list from the server."><span data-icon="refresh"></span></button>
+<button class="ob-cmd ob-cmd--icon" aria-label="Open in Office" data-tip="Open in Microsoft Office"><span data-icon="office"></span></button>
+<button class="ob-cmd ob-cmd--icon" aria-label="Filter pane" data-tip="Filter pane" data-tip-desc="Show more filters."><span data-icon="filter"></span></button></div></div>
+<p style="margin:10px 0 0"><span class="ob-tooltip"><strong>Standard view</strong>Standard view - this is the default view</span></p>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+
+})();
+</script>
+
+</body></html>

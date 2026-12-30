@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit ListPage preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<header class="ob-topbar" style="border-radius:var(--radius-md)">
+<button class="ob-topbar__waffle" aria-label="App launcher" data-tip="App launcher"><span data-icon="waffle"></span></button>
+<span class="ob-topbar__title">Orbit</span>
+<div class="ob-topbar__search"><div class="ob-search" id="ps"><span data-icon="search"></span><input placeholder="Search for a page" aria-label="Search for a page"></div></div>
+<div class="ob-topbar__right"><button class="ob-chip" id="co" data-tip="Legal entity">MA</button>
+<button class="ob-topbar__icon" id="bell" aria-label="Notifications" data-tip="Notifications"><span data-icon="bell"></span><span class="ob-badge">2</span></button>
+<button class="ob-topbar__icon" aria-label="Settings" data-tip="Settings"><span data-icon="gear"></span></button>
+<button class="ob-topbar__icon" aria-label="Help" data-tip="Help"><span data-icon="help"></span></button>
+<span class="ob-avatar" data-tip="Admin" data-tip-desc="Signed in">AD</span></div></header><div style="display:flex;margin-top:6px"><main style="flex:1;min-width:0">
+<div class="ob-actionpane" id="pane" style="margin:0 0 6px"><div class="ob-actionpane__bar"><button class="ob-cmd" id="new"><span data-icon="plus"></span>New</button><button class="ob-cmd" id="del" disabled><span data-icon="trash"></span>Delete</button><span class="ob-actionpane__sep"></span><button class="ob-tab" data-flyout="f1">Purchase requisition</button><button class="ob-tab" data-flyout="f2">Financials</button><button class="ob-tab" data-flyout="f3">Options</button></div><div class="ob-flyout" id="f1" hidden><div class="ob-flyout__group"><h5>Maintain</h5><button class="ob-flyout__item">Edit</button><button class="ob-flyout__item">Edit in grid</button><button class="ob-flyout__item">Cancel</button></div><div class="ob-flyout__group"><h5>Actions</h5><button class="ob-flyout__item" disabled>Create request for quotation</button></div><div class="ob-flyout__group"><h5>Summary</h5><button class="ob-flyout__item">Totals</button></div><div class="ob-flyout__group"><h5>Copy</h5><button class="ob-flyout__item">Copy</button><button class="ob-flyout__item">Copy lines</button></div><div class="ob-flyout__group"><h5>History</h5><button class="ob-flyout__item" disabled>Compare to recent version</button></div></div>
+<div class="ob-flyout" id="f2" hidden><div class="ob-flyout__group"><h5>Budget</h5><button class="ob-flyout__item">Check budget</button></div><div class="ob-flyout__group"><h5>Distributions</h5><button class="ob-flyout__item">Distribute amounts</button></div></div>
+<div class="ob-flyout" id="f3" hidden><div class="ob-flyout__group"><h5>Page options</h5><button class="ob-flyout__item">Personalize this page</button><button class="ob-flyout__item">Export to Excel</button></div></div></div>
+<div class="ob-pagehead" style="padding:0 0 6px"><div class="ob-pagehead__caption">All purchase requisitions</div><button class="ob-viewsel">Standard view<span data-icon="chev"></span></button></div>
+<div style="display:flex;gap:var(--space-2);margin-bottom:6px"><div class="ob-input ob-input--search" id="q"><span data-icon="search"></span><input placeholder="Filter" aria-label="Filter"></div></div>
+<div class="msgs" id="m" style="display:grid;gap:4px"></div><div id="g"></div></main></div>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+var g=O.grid(document.getElementById('g'),{label:'Purchase requisitions',columns:[{key:'no',label:'Purchase requisition',width:130,link:true},{key:'name',label:'Name',width:330},{key:'preparer',label:'Preparer',width:80},{key:'project',label:'Project ID',width:80},{key:'status',label:'Status',width:80}],rows:[
+{id:'1',no:'PR26.2362',name:'Renewal Adobe Pro (2 User), Adobe Standard (9 User)',preparer:'Widia',project:'',status:'Closed'},
+{id:'2',no:'PR26.2376',name:'Pengelolaan Air Limbah Januari 2027 - Desember 2027',preparer:'Widia',project:'MA003',status:'Closed'},
+{id:'3',no:'PR26.2380',name:'Urinal Screen Periode Oktober 2026',preparer:'Rizky',project:'MA001',status:'Approved'},
+{id:'4',no:'PR26.2383',name:'Renovasi Lantai Bank Mizuho Indonesia',preparer:'Sari',project:'MA003',status:'Rejected'},
+{id:'5',no:'PR26.2389',name:'Pengadaan TV untuk Monitoring CCTV',preparer:'Widia',project:'MA003',status:'In review'},
+{id:'6',no:'PR26.2396',name:'Perbaikan Sept 2026 - II',preparer:'Andi',project:'MA002',status:'Closed'},
+{id:'7',no:'PR26.2419',name:'Pengadaan Stiker Stick cone',preparer:'Rizky',project:'MA001',status:'Draft'},
+{id:'8',no:'PR26.2437',name:'Penggantian Part Lampu Martin',preparer:'Widia',project:'MA002',status:'Closed'}],height:190,mark:function(r){return r.status==='Closed'||r.status==='Approved'},status:function(r){return r.status==='Rejected'?'error':r.status==='Draft'?'warn':''},onOpen:function(r){O.message(document.getElementById('m'),'info','Opening '+r.no+'.',{timeout:4000})}});O.quickFilter(document.getElementById('q'),g);O.actionPane(document.getElementById('pane'));
+g.on('select',function(s){document.getElementById('del').disabled=!s.length});
+var n=2470;document.getElementById('new').onclick=function(){n++;g.addRow({id:'n'+n,no:'PR26.'+n,name:'New purchase requisition',preparer:'Widia',project:'MA001',status:'Draft'},true);O.message(document.getElementById('m'),'success','Purchase requisition PR26.'+n+' created.',{timeout:4000})};
+document.getElementById('del').onclick=function(){var ids=g.selection().map(function(r){return r.id});g.removeRows(ids);document.getElementById('del').disabled=true;O.message(document.getElementById('m'),'success',ids.length+' deleted.',{timeout:4000})};
+})();
+</script>
+
+</body></html>

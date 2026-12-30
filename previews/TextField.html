@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit TextField preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div style="display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:flex-start">
+<div class="ob-field"><label for="r">Requester</label><div class="ob-input" id="rf"><input id="r"><button class="ob-input__btn" aria-label="Open requester lookup"><span data-icon="chev"></span></button></div></div>
+<div class="ob-field"><label for="p">Project ID</label><div class="ob-input" id="pf" style="width:120px"><input id="p" placeholder="Try MA009"><button class="ob-input__btn" aria-label="Open project lookup"><span data-icon="chev"></span></button></div></div>
+<div class="ob-field"><label for="n">Name</label><div class="ob-input"><input id="n" value="Kalibrasi Chiller"></div></div>
+<div class="ob-field"><label for="c">Read only</label><div class="ob-input ob-input--disabled"><input id="c" value="Widia" disabled></div></div></div>
+<p style="color:var(--ink-secondary);margin:10px 0 0">Type "ri", press ↓/Enter, or click the chevron. An unknown value turns the field invalid when you leave it.</p>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+O.lookup(document.getElementById('rf'),{options:[{value:'Andi',label:'Finance analyst'},{value:'Rizky',label:'Building engineer'},{value:'Sari',label:'Procurement officer'},{value:'Widia',label:'Facility admin'}],valueLabel:'Requester',descLabel:'Role',noun:'Requester'});
+O.lookup(document.getElementById('pf'),{options:[{value:'MA001',label:'Menara Astra tower 1'},{value:'MA002',label:'Menara Astra tower 2'},{value:'MA003',label:'Menara Astra tower 3'}],valueLabel:'Project ID',descLabel:'Name',noun:'Project'});
+})();
+</script>
+
+</body></html>

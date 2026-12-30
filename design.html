@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Design Guideline</title>
+<meta name="claude:search" content="Developer documentation website for the Orbit design system, a dense ERP-style interface for finance and procurement screens. Developers browse colour, type, spacing and icon tokens, try live component previews with copyable HTML and JavaScript, and read interaction and keyboard rules. Styled like the system itself with a brick-red top bar, grey side navigation and Segoe UI text. Similar to a component library or style guide site.">
+<link rel="stylesheet" href="orbit/tokens.css">
+<link rel="stylesheet" href="orbit/bundle.css">
+<style>
+/* VOICE calm, generous developer reference in the manner of the Fluent 2 site, written in Indonesian
+   IDEA a product design-system site: white header, quiet side nav with pill selection, big display titles, live specimens in soft cards
+   PICTURE a soft warm gradient hero band holding the live Orbit List page
+   COLOUR white and Fluent neutrals (#242424, #616161, #e0e0e0, #f5f5f5); Orbit brick #bf4123 only as the accent (selection pill, primary button, tab underline)
+   TYPE Segoe UI Variable Display for titles, Segoe UI Variable Text for prose (Segoe UI stack fallback)
+   LAYOUT 56px header, 264px nav, reading column up to 1040px; nav becomes an overlay under 900px */
+:root{color-scheme:light;--d-ink:#242424;--d-ink2:#616161;--d-ink3:#707070;--d-line:#e0e0e0;--d-line2:#d1d1d1;--d-soft:#f5f5f5;--d-soft2:#fafafa;--d-sel:#ebebeb;--d-acc:var(--brand);--d-disp:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;--d-text:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;--d-mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--d-ink);font:15px/1.6 var(--d-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ob-menu,.ob-tooltip{font:12px/18px var(--font-sans)}
+a{color:var(--d-ink);text-decoration-color:var(--d-line2);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--d-ink)}
+code{font:13px/1.5 var(--d-mono);background:var(--d-soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre code{background:none;padding:0;overflow-wrap:normal}
+kbd{font:600 12px var(--d-text);border:1px solid var(--d-line2);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:#fff;white-space:nowrap}
+.hd{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--d-line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--d-ink);white-space:nowrap}
+.logo__m{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 210deg,#bf4123,#e9805f,#f6c3a8,#bf4123);position:relative;flex:none}
+.logo__m::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.logo b{font:600 16px var(--d-disp)}
+.logo span{font:400 16px var(--d-disp);color:var(--d-ink2)}
+.srch{margin-left:auto;position:relative;width:min(320px,38vw)}
+.srch input{width:100%;height:32px;border:1px solid var(--d-line2);border-bottom-color:var(--d-ink3);border-radius:4px;background:#fff;font:14px var(--d-text);color:var(--d-ink);padding:0 36px 0 32px}
+.srch input:focus{outline:none;border-bottom:2px solid var(--d-acc)}
+.srch svg.i{position:absolute;left:9px;top:8px;width:16px;height:16px;color:var(--d-ink2)}
+.srch kbd{position:absolute;right:8px;top:6px;font-weight:400;color:var(--d-ink2);border-bottom-width:1px}
+.ver{font:600 12px/24px var(--d-text);background:var(--d-soft);color:var(--d-ink2);border-radius:12px;padding:0 10px;white-space:nowrap}
+.hbtn{display:none;width:32px;height:32px;border:0;background:none;border-radius:4px;color:var(--d-ink);cursor:pointer;place-items:center}
+.hbtn:hover{background:var(--d-soft)}
+.hd svg.i{fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+.logo__s{width:28px;height:28px;flex:none}
+.gtabs{display:flex;gap:2px;margin-left:8px}
+.gtabs a{position:relative;padding:0 10px;font:400 14px/56px var(--d-text);color:var(--d-ink2);text-decoration:none;white-space:nowrap}
+.gtabs a:hover{color:var(--d-ink)}
+.gtabs a.on{color:var(--d-ink);font-weight:600}
+.gtabs a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:2px;background:var(--d-acc)}
+@media (max-width:1100px){.logo span{display:none}}
+@media (max-width:760px){.gtabs{display:none}}
+.wrap{display:grid;grid-template-columns:264px minmax(0,1fr)}
+.nav{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:#fff;border-right:1px solid var(--d-line);padding:16px 12px 48px}
+.nav__g{font:600 14px/20px var(--d-text);color:var(--d-ink);padding:16px 12px 6px}
+.nav ul{list-style:none;margin:0;padding:0}
+.nav a{position:relative;display:block;padding:6px 12px;border-radius:4px;color:var(--d-ink2);text-decoration:none;font-size:14px;line-height:20px}
+.nav a:hover{background:var(--d-soft);color:var(--d-ink)}
+.nav a.on{background:var(--d-sel);color:var(--d-ink);font-weight:600}
+.nav a.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--d-acc)}
+.nav a:focus-visible,.hbtn:focus-visible,.btn:focus-visible{outline:2px solid var(--d-ink);outline-offset:1px}
+main{min-width:0}
+.inner{max-width:1040px;padding:0 clamp(16px,4vw,56px)}
+.hero{background:radial-gradient(1000px 420px at 85% -10%,#f8d6c8 0%,rgba(248,214,200,0) 60%),radial-gradient(700px 380px at 5% 0%,#fbeee4 0%,rgba(251,238,228,0) 70%),linear-gradient(#fdf8f5,#fff 85%);padding:56px 0 8px}
+.hero h1{font:600 clamp(36px,5vw,60px)/1.06 var(--d-disp);letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.hero p{max-width:60ch;margin:0 0 24px;font-size:18px;line-height:1.55;color:var(--d-ink2)}
+.hero__row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:4px;font:600 14px var(--d-text);text-decoration:none;border:1px solid var(--d-line2);background:#fff;color:var(--d-ink)}
+.btn:hover{background:var(--d-soft);text-decoration:none}
+.btn--p{background:var(--d-acc);border-color:var(--d-acc);color:#fff}
+.btn--p:hover{background:var(--brand-hover);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:32px 0 28px}
+.facts div{background:rgba(255,255,255,.7);border:1px solid var(--d-line);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--d-ink2)}
+.facts b{display:block;font:600 22px/1.2 var(--d-disp);color:var(--d-ink)}
+.sec{padding-top:64px;margin-top:8px}
+.sec h2{font:600 clamp(28px,3.2vw,40px)/1.15 var(--d-disp);letter-spacing:-.01em;margin:0 0 12px}
+.sec h3{font:600 20px/1.3 var(--d-disp);margin:36px 0 8px}
+.sec p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:17px;color:var(--d-ink2)}
+.grp{display:inline-block;font:600 12px/22px var(--d-text);color:var(--d-ink2);background:var(--d-soft);border-radius:11px;padding:0 10px;margin-bottom:10px}
+.note{font-size:14px;color:var(--d-ink2)}
+.demo{margin:24px 0 0;background:#fff;border:1px solid var(--d-line);border-radius:12px;overflow:hidden}
+.hero .demo{box-shadow:0 0 2px rgba(0,0,0,.12),0 16px 32px rgba(0,0,0,.10);border:0}
+.demo figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;font-size:13px;color:var(--d-ink2);border-bottom:1px solid var(--d-line)}
+.demo figcaption a{color:var(--d-ink);font-weight:600}
+.demo iframe{display:block;width:100%;border:0;background:var(--surface-canvas)}
+.code{margin:0;background:var(--d-soft2);border-top:1px solid var(--d-line)}
+.sec>.code{margin-top:16px;border:1px solid var(--d-line);border-radius:12px;overflow:hidden}
+.code__bar{display:flex;align-items:center;gap:4px;background:#fff;padding:0 8px;min-height:40px;border-bottom:1px solid var(--d-line)}
+.code__t{font:600 13px/32px var(--d-text);padding:0 8px;color:var(--d-ink2)}
+.code__bar [role=tab]{position:relative;font:400 14px/38px var(--d-text);border:0;background:none;padding:0 10px;cursor:pointer;color:var(--d-ink2)}
+.code__bar [role=tab][aria-selected=true]{color:var(--d-ink);font-weight:600}
+.code__bar [role=tab][aria-selected=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:2px;background:var(--d-acc)}
+.code__bar [role=tab]:hover{color:var(--d-ink)}
+.code__bar button:focus-visible{outline:2px solid var(--d-ink);outline-offset:-2px;border-radius:4px}
+.copy{margin-left:auto;font:600 13px/28px var(--d-text);border:1px solid var(--d-line2);background:#fff;color:var(--d-ink);padding:0 12px;border-radius:4px;cursor:pointer}
+.copy:hover{background:var(--d-soft)}
+.code pre{margin:0;padding:16px 18px;overflow:auto;max-height:380px;font-size:13px;line-height:1.6}
+.t{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0 4px}
+.t th{font:600 13px/1.3 var(--d-text);text-align:left;padding:10px 12px;border-bottom:1px solid var(--d-line2);color:var(--d-ink2)}
+.t td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--d-line)}
+.t td:first-child{white-space:nowrap}
+.t .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.t .do{color:#0e700e}
+.t .dont{color:#b10e1c;text-decoration:line-through;text-decoration-thickness:1px}
+.t .ob-btn{font-size:12px}
+.scroll{overflow-x:auto}
+.pts{margin:0;padding-left:20px;max-width:76ch}
+.pts li{margin:6px 0}
+.pts li::marker{color:var(--d-ink3)}
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.pr{background:var(--d-soft);border-radius:12px;padding:20px}
+.pr h3{margin:0 0 6px;font-size:18px}
+.pr p{margin:0;font-size:14px;color:var(--d-ink2)}
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0 0}
+.dd>div{background:#fff;border:1px solid var(--d-line);border-radius:8px;padding:14px 16px;border-top:4px solid #0e700e}
+.dd .dd__dont{border-top-color:#b10e1c}
+.dd b{font-size:14px}
+.dd p{margin:4px 0 0;font-size:14px;color:var(--d-ink2)}
+.callout{background:var(--d-soft);border-radius:8px;padding:14px 18px;font-size:14px;margin:20px 0 0;max-width:76ch}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin:12px 0 8px}
+.sw{display:grid;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--d-line);border-radius:12px;padding:6px 6px 12px;cursor:pointer}
+.sw:hover{box-shadow:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.10)}
+.sw:focus-visible{outline:2px solid var(--d-ink);outline-offset:2px}
+.sw__c{height:72px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);margin-bottom:10px}
+.sw__n{font-weight:600;font-size:14px;padding:0 8px}
+.sw__v{font:12px var(--d-mono);color:var(--d-ink2);padding:0 8px}
+.sw__u{font-size:12.5px;line-height:1.45;color:var(--d-ink2);padding:6px 8px 0}
+.tys{margin:20px 0;border-top:1px solid var(--d-line)}
+.ty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--d-line)}
+.ty__m{display:grid;gap:2px;font-size:13px;color:var(--d-ink2)}
+.ty__m code{justify-self:start;color:var(--d-ink)}
+.bar{display:block;height:12px;background:var(--d-acc);border-radius:2px}
+.bxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:16px 0}
+.bx{display:grid;gap:2px;font-size:13px;color:var(--d-ink2);background:var(--d-soft);border-radius:12px;padding:18px}
+.bx code{justify-self:start;color:var(--d-ink);background:#fff}
+.bx__s{width:72px;height:48px;background:var(--brand-tint);border:1px solid var(--brand-tint-border);margin-bottom:10px}
+.bx__s--sh{background:#fff;border:0;border-radius:8px;width:120px;height:56px;margin:6px 0 16px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;margin:20px 0}
+.icons button{display:grid;justify-items:center;gap:8px;padding:18px 4px 12px;background:#fff;border:1px solid var(--d-line);border-radius:8px;font:13px var(--d-text);color:var(--d-ink2);cursor:pointer}
+.icons button:hover{background:var(--d-soft)}
+.icons button:focus-visible{outline:2px solid var(--d-ink)}
+.icons svg.i{width:24px;height:24px;color:var(--d-ink)}
+.keys td:first-child{white-space:normal}
+.keys td span{color:var(--d-ink2);font-size:13px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:4px;width:min(340px,calc(100vw - 40px))}
+footer{margin-top:80px;padding:24px 0 40px;border-top:1px solid var(--d-line);font-size:13px;color:var(--d-ink2)}
+@media (max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .nav{position:fixed;left:0;top:56px;width:280px;z-index:25;box-shadow:0 0 2px rgba(0,0,0,.12),0 16px 32px rgba(0,0,0,.14);display:none}
+ .nav.open{display:block}
+ .hbtn{display:grid}
+ .logo span{display:none}
+}
+@media (max-width:600px){
+ .hd{gap:8px;padding:0 12px}
+ .srch{width:auto;flex:1}
+ .srch kbd,.ver{display:none}
+ .ty{grid-template-columns:minmax(0,1fr)}
+ .t{font-size:13px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--d-line)}
+ .stack td{border:0;padding:2px 4px;white-space:normal}
+ .stack td:first-child{font-weight:600;white-space:normal}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+ <button class="hbtn" id="menuBtn" aria-label="Buka navigasi" aria-expanded="false"><span data-icon="menu"></span></button>
+ <a class="logo" href="index.html" title="Beranda Orbit"><svg class="logo__s" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#bf4123" stroke-width="6"/><circle cx="34.6" cy="13.4" r="6.5" fill="#bf4123" stroke="#fff" stroke-width="3.5"/></svg><b>Orbit</b><span>Design Guideline</span></a>
+ <nav class="gtabs" aria-label="Panduan"><a href="design.html" class="on" aria-current="page">Design</a><a href="brand.html">Brand</a><a href="learning.html">Learning Center</a></nav>
+ <div class="srch" id="ds"><span data-icon="search"></span><input id="dsq" placeholder="Cari komponen atau token" aria-label="Cari di dokumentasi" autocomplete="off"><kbd>/</kbd></div>
+ <span class="ver" title="Versi token">v1.0</span>
+</header>
+<div class="wrap">
+<nav class="nav" id="nav" aria-label="Dokumentasi">
+<div class="nav__g">Ringkasan</div><ul><li><a href="#top">Orbit design system</a></li></ul>
+<div class="nav__g">Memulai</div><ul><li><a href="#mulai">Instalasi</a></li><li><a href="#prinsip">Prinsip dan konten</a></li></ul><div class="nav__g">Foundations</div><ul><li><a href="#warna">Warna</a></li><li><a href="#tipografi">Tipografi</a></li><li><a href="#spacing">Spacing dan ukuran</a></li><li><a href="#ikon">Ikon</a></li></ul><div class="nav__g">Komponen</div><ul><li><a href="#c-TopBar">Top bar</a></li><li><a href="#c-NavPane">Nav pane</a></li><li><a href="#c-ActionPane">Action pane</a></li><li><a href="#c-CommandButton">Command button</a></li><li><a href="#c-Button">Button</a></li><li><a href="#c-Menu">Menu</a></li><li><a href="#c-TextField">Text field dan lookup</a></li><li><a href="#c-PageHeader">Page header</a></li><li><a href="#c-Grid">Grid</a></li><li><a href="#c-ColumnMenu">Column menu</a></li><li><a href="#c-QuickFilter">Quick filter</a></li><li><a href="#c-MessageBar">Message bar</a></li><li><a href="#c-Tooltip">Tooltip</a></li></ul><div class="nav__g">Pola</div><ul><li><a href="#pola-listpage">List page</a></li><li><a href="#pola-dialog">Dialog konfirmasi</a></li><li><a href="#pola-interaksi">Aturan interaksi</a></li><li><a href="#demo">Demo interaksi</a></li></ul>
+</nav>
+<main>
+<div class="hero" id="top"><div class="inner">
+ <h1>Orbit design system</h1>
+ <p>Token, komponen, dan aturan interaksi untuk membangun layar Orbit: grid yang rapat, perintah di action pane, dan keyboard di mana-mana. Semua contoh di halaman ini hidup, memakai file yang sama dengan yang Anda muat di aplikasi.</p>
+ <div class="hero__row"><a class="btn btn--p" href="#mulai">Mulai memakai</a><a class="btn" href="#demo">Coba demo interaksi</a></div>
+ <div class="facts"><div><b>3 file</b>tanpa framework</div><div><b>13</b>komponen, plus pola</div><div><b>#bf4123</b>warna brand</div><div><b>12px</b>body, baris 24px</div></div>
+ <figure class="demo"><figcaption><span>List page Purchase requisitions, dirangkai dari komponen Orbit. Data contoh.</span><a href="previews/ListPage.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+ <iframe src="previews/ListPage.html" title="Preview list page" style="height:486px"></iframe></figure>
+</div></div>
+<div class="inner">
+<section id="mulai" class="sec"><h2>Instalasi</h2>
+<p class="lead">Orbit tidak butuh framework atau build step. Muat tiga file berurutan, beri class <code>ob</code> pada root halaman, lalu pasang perilaku lewat <code>window.Orbit</code>.</p>
+<div class="code"><div class="code__bar"><span class="code__t">HTML</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;orbit/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;orbit/bundle.css&quot;&gt;
+&lt;script src=&quot;orbit/bundle.js&quot;&gt;&lt;/script&gt;   &lt;!-- mendefinisikan window.Orbit --&gt;
+
+&lt;body class=&quot;ob&quot;&gt;  &lt;!-- class ob pada root halaman --&gt;</code></pre></div>
+<div class="scroll"><table class="t"><thead><tr><th>File</th><th>Isi</th><th></th></tr></thead><tbody><tr><td><code>orbit/tokens.css</code></td><td>Semua token sebagai CSS custom property di <code>:root</code>. Wajib dimuat pertama.</td><td><button class="copy cpf" data-f="orbit/tokens.css">Copy isi</button></td></tr><tr><td><code>orbit/bundle.css</code></td><td>Style komponen dengan prefix <code>ob-</code>.</td><td><button class="copy cpf" data-f="orbit/bundle.css">Copy isi</button></td></tr><tr><td><code>orbit/bundle.js</code></td><td>Perilaku komponen, tanpa dependensi. Mendefinisikan <code>window.Orbit</code>.</td><td><button class="copy cpf" data-f="orbit/bundle.js">Copy isi</button></td></tr><tr><td><code>orbit/tokens.json</code></td><td>Sumber token dalam JSON, untuk generator tema atau integrasi lain.</td><td><button class="copy cpf" data-f="orbit/tokens.json">Copy isi</button></td></tr></tbody></table></div>
+<h3>Contoh minimal</h3>
+<p>Markup memakai class <code>ob-</code> persis seperti di preview tiap komponen. Ikon ditulis sebagai placeholder <code>&lt;span data-icon&gt;</code> lalu diganti dengan <code>Orbit.icon()</code>.</p>
+<div class="code"><div class="code__bar"><span class="code__t">HTML + JavaScript</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob-actionpane&quot;&gt;&lt;div class=&quot;ob-actionpane__bar&quot;&gt;
+  &lt;button class=&quot;ob-cmd&quot; data-tip=&quot;New&quot; data-tip-desc=&quot;Create a record (Alt+N).&quot;&gt;
+    &lt;span data-icon=&quot;plus&quot;&gt;&lt;/span&gt;New&lt;/button&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;msgs&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;grid&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  // ganti placeholder ikon, lalu pasang perilaku
+  document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(s =&gt;
+    s.outerHTML = Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;), s.className || &#x27;&#x27;));
+  Orbit.tooltips(document);
+  const grid = Orbit.grid(document.getElementById(&#x27;grid&#x27;), { columns, rows, label: &#x27;Sales orders&#x27; });
+  Orbit.message(document.getElementById(&#x27;msgs&#x27;), &#x27;success&#x27;, &#x27;Sales order SO26.0012 created.&#x27;, { timeout: 6000 });
+&lt;/script&gt;</code></pre></div>
+<h3>API <code>window.Orbit</code></h3>
+<div class="scroll"><table class="t"><thead><tr><th>Fungsi</th><th>Kegunaan</th><th></th></tr></thead><tbody><tr><td><code>Orbit.grid(host, options)</code></td><td>Grid: sort, filter kolom, geser dan ubah lebar, seleksi, keyboard.</td><td><a href="#c-Grid">Lihat</a></td></tr><tr><td><code>Orbit.quickFilter(field, grid)</code></td><td>Kotak Filter dengan saran per kolom.</td><td><a href="#c-QuickFilter">Lihat</a></td></tr><tr><td><code>Orbit.lookup(field, options)</code></td><td>Lookup dengan type-ahead dan validasi.</td><td><a href="#c-TextField">Lihat</a></td></tr><tr><td><code>Orbit.menu(button, items, options)</code></td><td>Menu dropdown yang terikat ke tombol.</td><td><a href="#c-Menu">Lihat</a></td></tr><tr><td><code>Orbit.openMenu(anchor, items, options)</code></td><td>Membuka menu langsung di bawah elemen apa pun.</td><td><a href="#c-Menu">Lihat</a></td></tr><tr><td><code>Orbit.actionPane(pane)</code></td><td>Tab dan flyout action pane.</td><td><a href="#c-ActionPane">Lihat</a></td></tr><tr><td><code>Orbit.navPane(root)</code></td><td>Toggle nav pane dan seksi modul yang bisa dilipat.</td><td><a href="#c-NavPane">Lihat</a></td></tr><tr><td><code>Orbit.tooltips(root)</code></td><td>Tooltip untuk setiap <code>[data-tip]</code> di dalam root.</td><td><a href="#c-Tooltip">Lihat</a></td></tr><tr><td><code>Orbit.message(container, type, text, { timeout })</code></td><td>Message bar.</td><td><a href="#c-MessageBar">Lihat</a></td></tr><tr><td><code>Orbit.icon(name, cls?)</code></td><td>String SVG dari set ikon placeholder.</td><td><a href="#ikon">Lihat</a></td></tr></tbody></table></div>
+<p class="note">Segoe UI tidak dibundel (tidak boleh diredistribusi). Di Windows font ini sudah ada; di platform lain fallback ke Tahoma lalu font sans sistem.</p>
+</section>
+<section id="prinsip" class="sec"><h2>Prinsip dan konten</h2>
+<p class="lead">Orbit adalah UI operasional yang rapat dan mengutamakan keyboard untuk pekerjaan finance dan procurement. Pola, ukuran, dan warnanya mengikuti list page Dynamics 365 Finance and Operations, jadi pengguna yang berpindah di antara keduanya langsung merasa familiar. Kalau ada yang belum tersedia, ikuti kerapatan dan pengendalian diri di bawah, jangan membuat tampilan baru.</p>
+<div class="prs"><div class="pr"><h3>Data dulu</h3><p>Layar Orbit kebanyakan berisi grid dan field. Chrome tetap netral (<code>surface</code>, <code>surface-canvas</code>, <code>surface-gutter</code>) supaya satu-satunya aksen, <code>brand</code>, hanya menandai yang penting: top bar, tombol primary, fokus, seleksi.</p></div><div class="pr"><h3>Rapat, bukan sesak</h3><p>Teks body 12px, baris 24px, input 21px, baris perintah 28px. Jangan menambah padding agar terasa lega; beri jarak antar grup dengan <code>space-2</code> dan <code>space-2_5</code>.</p></div><div class="pr"><h3>Semua terlihat, sebagian nonaktif</h3><p>Perintah yang tidak berlaku tetap di tempat dalam <code>ink-disabled</code>, jadi layout tidak pernah melompat.</p></div><div class="pr"><h3>Satu cara membuka record</h3><p>Key field di grid adalah <code>link</code>. Bagian lain dari baris hanya memilih.</p></div></div>
+<h3>Menulis teks UI</h3>
+<p>Teks antarmuka Orbit ditulis dalam bahasa Inggris, sentence case. Nama record mengikuti bahasa yang diketik pengguna, jadi nama berbahasa Indonesia itu normal.</p>
+<div class="scroll"><table class="t stack"><thead><tr><th>Aturan</th><th>Benar</th><th>Salah</th></tr></thead><tbody><tr><td>Sentence case di mana pun</td><td class="do">All purchase requisitions, Create request for quotation, Edit in grid</td><td class="dont">All Purchase Requisitions</td></tr><tr><td>Perintah berupa kata kerja pendek</td><td class="do">New, Delete, Print, Copy lines, Post product receipt</td><td class="dont">Click here to create new</td></tr><tr><td>Tab adalah kata benda yang menamai area</td><td class="do">Purchase requisition, Financials, Options</td><td class="dont">Do financial stuff</td></tr><tr><td>Label field kata benda tanpa titik dua</td><td class="do">Requester</td><td class="dont">Requester:</td></tr><tr><td>Kata status tunggal dan polos, selalu ditulis</td><td class="do">Draft, In review, Approved, Rejected, Closed</td><td class="dont">Ikon merah tanpa kata</td></tr><tr><td>Nomor record tetap format bisnis; nama tetap bahasa yang diketik pengguna</td><td class="do">PR26.2383, Renovasi Lantai Bank Mizuho Indonesia</td><td class="dont">pr-26-2383</td></tr><tr><td>Pesan menyebut apa yang terjadi dan pada apa</td><td class="do">Purchase requisition PR26.2383 has been submitted to workflow.</td><td class="dont">Success!! 🎉</td></tr></tbody></table></div>
+</section>
+<section id="warna" class="sec"><h2>Warna</h2>
+<p class="lead">Satu aksen brick, <code>brand</code> #bf4123, di atas netral hangat. Klik kartu untuk menyalin <code>var(--token)</code>. Di CSS, tulis nama token dengan nilainya sebagai fallback: <code>color: var(--ink, #201f1e)</code>.</p>
+<h3>Brand</h3><p>Satu-satunya warna jenuh di chrome. Dipakai untuk top bar, tombol primary, fokus, tab aktif, dan seleksi.</p><div class="sws"><button class="sw" type="button" data-copy="var(--brand)" data-tip="Copy var(--brand)"><span class="sw__c" style="background:var(--brand)"></span><span class="sw__n">brand</span><span class="sw__v">#bf4123</span><span class="sw__u">Isi top bar, tombol primary, border field yang fokus, garis bawah tab aktif, lingkaran centang baris terpilih. Teks putih di atasnya 5.3:1.</span></button><button class="sw" type="button" data-copy="var(--brand-hover)" data-tip="Copy var(--brand-hover)"><span class="sw__c" style="background:var(--brand-hover)"></span><span class="sw__n">brand-hover</span><span class="sw__v">#8b2f1a</span><span class="sw__u">Hover tombol primary; tint hover ikon brand.</span></button><button class="sw" type="button" data-copy="var(--brand-pressed)" data-tip="Copy var(--brand-pressed)"><span class="sw__c" style="background:var(--brand-pressed)"></span><span class="sw__n">brand-pressed</span><span class="sw__v">#5e2011</span><span class="sw__u">Tombol primary saat ditekan; teks paling gelap di atas tint brand.</span></button><button class="sw" type="button" data-copy="var(--brand-tint)" data-tip="Copy var(--brand-tint)"><span class="sw__c" style="background:var(--brand-tint)"></span><span class="sw__n">brand-tint</span><span class="sw__v">#f3dcd7</span><span class="sw__u">Latar baris grid terpilih (dengan bar brand 3px di kiri).</span></button><button class="sw" type="button" data-copy="var(--brand-tint-soft)" data-tip="Copy var(--brand-tint-soft)"><span class="sw__c" style="background:var(--brand-tint-soft)"></span><span class="sw__n">brand-tint-soft</span><span class="sw__v">#f9edeb</span><span class="sw__u">Latar chip entitas legal (company) di top bar.</span></button><button class="sw" type="button" data-copy="var(--brand-tint-border)" data-tip="Copy var(--brand-tint-border)"><span class="sw__c" style="background:var(--brand-tint-border)"></span><span class="sw__n">brand-tint-border</span><span class="sw__v">#edcbc3</span><span class="sw__u">Border chip company dan isi avatar inisial.</span></button><button class="sw" type="button" data-copy="var(--brand-text)" data-tip="Copy var(--brand-text)"><span class="sw__c" style="background:var(--brand-text)"></span><span class="sw__n">brand-text</span><span class="sw__v">#d7634d</span><span class="sw__u">Label chip dari sumber aslinya, hanya 3.2:1. Di Orbit pakai brand untuk label chip.</span></button><button class="sw" type="button" data-copy="var(--on-brand)" data-tip="Copy var(--on-brand)"><span class="sw__c" style="background:var(--on-brand)"></span><span class="sw__n">on-brand</span><span class="sw__v">#ffffff</span><span class="sw__u">Teks dan ikon di atas brand: judul aplikasi, ikon top bar, label tombol primary.</span></button></div><h3>Teks</h3><p>Pakai ink sebagai default. Hierarki dibawa oleh berat huruf (400/600), bukan warna saja.</p><div class="sws"><button class="sw" type="button" data-copy="var(--ink)" data-tip="Copy var(--ink)"><span class="sw__c" style="background:var(--ink)"></span><span class="sw__n">ink</span><span class="sw__v">#201f1e</span><span class="sw__u">Teks default: body, sel grid, label perintah, header kolom, judul. 16.5:1 di surface.</span></button><button class="sw" type="button" data-copy="var(--ink-strong)" data-tip="Copy var(--ink-strong)"><span class="sw__c" style="background:var(--ink-strong)"></span><span class="sw__n">ink-strong</span><span class="sw__v">#11100f</span><span class="sw__u">Ikon nav pane di atas surface-gutter.</span></button><button class="sw" type="button" data-copy="var(--ink-secondary)" data-tip="Copy var(--ink-secondary)"><span class="sw__c" style="background:var(--ink-secondary)"></span><span class="sw__n">ink-secondary</span><span class="sw__v">#605e5c</span><span class="sw__u">Label field, border input saat tidak fokus, teks sekunder. 6.5:1.</span></button><button class="sw" type="button" data-copy="var(--ink-placeholder)" data-tip="Copy var(--ink-placeholder)"><span class="sw__c" style="background:var(--ink-placeholder)"></span><span class="sw__n">ink-placeholder</span><span class="sw__v">#79777f</span><span class="sw__u">Placeholder di pencarian top bar saja. 4.0:1, jadi jangan dijadikan satu-satunya label.</span></button><button class="sw" type="button" data-copy="var(--ink-disabled)" data-tip="Copy var(--ink-disabled)"><span class="sw__c" style="background:var(--ink-disabled)"></span><span class="sw__n">ink-disabled</span><span class="sw__v">#a19f9d</span><span class="sw__u">Label perintah dan item flyout yang nonaktif.</span></button></div><h3>Permukaan</h3><p>Bertumpuk dari terang ke lebih terang: gutter, lalu canvas, lalu surface. Hover selalu surface-hover.</p><div class="sws"><button class="sw" type="button" data-copy="var(--surface)" data-tip="Copy var(--surface)"><span class="sw__c" style="background:var(--surface)"></span><span class="sw__n">surface</span><span class="sw__v">#ffffff</span><span class="sw__u">Action pane, grid, input, flyout, kartu.</span></button><button class="sw" type="button" data-copy="var(--surface-canvas)" data-tip="Copy var(--surface-canvas)"><span class="sw__c" style="background:var(--surface-canvas)"></span><span class="sw__n">surface-canvas</span><span class="sw__v">#faf9f8</span><span class="sw__u">Latar halaman di belakang action pane dan konten form.</span></button><button class="sw" type="button" data-copy="var(--surface-gutter)" data-tip="Copy var(--surface-gutter)"><span class="sw__c" style="background:var(--surface-gutter)"></span><span class="sw__n">surface-gutter</span><span class="sw__v">#f3f2f1</span><span class="sw__u">Gutter navigasi kiri, gutter FactBox kanan, isi pencarian top bar.</span></button><button class="sw" type="button" data-copy="var(--surface-hover)" data-tip="Copy var(--surface-hover)"><span class="sw__c" style="background:var(--surface-hover)"></span><span class="sw__n">surface-hover</span><span class="sw__v">#edebe9</span><span class="sw__u">Hover baris, tombol perintah, item nav.</span></button></div><h3>Garis dan link</h3><p>grid-line membingkai grid, border memisahkan grup, border-strong untuk scrollbar. link hanya untuk navigasi.</p><div class="sws"><button class="sw" type="button" data-copy="var(--grid-line)" data-tip="Copy var(--grid-line)"><span class="sw__c" style="background:var(--grid-line)"></span><span class="sw__n">grid-line</span><span class="sw__v">#d3d3d3</span><span class="sw__u">Border luar grid dan garis bawah header. Baris tidak punya garis horizontal.</span></button><button class="sw" type="button" data-copy="var(--border)" data-tip="Copy var(--border)"><span class="sw__c" style="background:var(--border)"></span><span class="sw__n">border</span><span class="sw__v">#e1dfdd</span><span class="sw__u">Pemisah antar grup di flyout dan panel.</span></button><button class="sw" type="button" data-copy="var(--border-strong)" data-tip="Copy var(--border-strong)"><span class="sw__c" style="background:var(--border-strong)"></span><span class="sw__n">border-strong</span><span class="sw__v">#bebbb8</span><span class="sw__u">Thumb scrollbar, separator di dalam menu.</span></button><button class="sw" type="button" data-copy="var(--link)" data-tip="Copy var(--link)"><span class="sw__c" style="background:var(--link)"></span><span class="sw__n">link</span><span class="sw__v">#2266e3</span><span class="sw__u">Key field ber-hyperlink di grid yang membuka record. 5.2:1 di surface, 3.9:1 di brand-tint.</span></button><button class="sw" type="button" data-copy="var(--link-hover)" data-tip="Copy var(--link-hover)"><span class="sw__c" style="background:var(--link-hover)"></span><span class="sw__n">link-hover</span><span class="sw__v">#164caf</span><span class="sw__u">Hover dan pressed hyperlink.</span></button></div><h3>Status</h3><p>Mewarnai ikon dan glyph message bar; versi -bg mengisi message bar. Jangan pernah mengandalkan warna saja.</p><div class="sws"><button class="sw" type="button" data-copy="var(--success)" data-tip="Copy var(--success)"><span class="sw__c" style="background:var(--success)"></span><span class="sw__n">success</span><span class="sw__v">#008a00</span><span class="sw__u">Tanda approved/completed. 4.5:1, selalu bersama kata status.</span></button><button class="sw" type="button" data-copy="var(--warning)" data-tip="Copy var(--warning)"><span class="sw__c" style="background:var(--warning)"></span><span class="sw__n">warning</span><span class="sw__v">#d83b01</span><span class="sw__u">Tanda peringatan dan perhatian. Ikon atau teks tebal saja.</span></button><button class="sw" type="button" data-copy="var(--danger)" data-tip="Copy var(--danger)"><span class="sw__c" style="background:var(--danger)"></span><span class="sw__n">danger</span><span class="sw__v">#a80000</span><span class="sw__u">Tanda rejected/error, teks error. 7.9:1.</span></button><button class="sw" type="button" data-copy="var(--info)" data-tip="Copy var(--info)"><span class="sw__c" style="background:var(--info)"></span><span class="sw__n">info</span><span class="sw__v">#0167b0</span><span class="sw__u">Tanda informasi dan ikon message bar.</span></button><button class="sw" type="button" data-copy="var(--warning-bg)" data-tip="Copy var(--warning-bg)"><span class="sw__c" style="background:var(--warning-bg)"></span><span class="sw__n">warning-bg</span><span class="sw__v">#fff4ce</span><span class="sw__u">Latar message bar warning.</span></button><button class="sw" type="button" data-copy="var(--danger-bg)" data-tip="Copy var(--danger-bg)"><span class="sw__c" style="background:var(--danger-bg)"></span><span class="sw__n">danger-bg</span><span class="sw__v">#fde7e9</span><span class="sw__u">Latar message bar error, latar field invalid.</span></button><button class="sw" type="button" data-copy="var(--info-bg)" data-tip="Copy var(--info-bg)"><span class="sw__c" style="background:var(--info-bg)"></span><span class="sw__n">info-bg</span><span class="sw__v">#d3ebff</span><span class="sw__u">Latar message bar info.</span></button></div>
+<div class="callout"><b>Catatan kontras.</b> <code>brand-text</code> dan <code>ink-placeholder</code> di bawah 4.5:1, jadi label chip memakai <code>brand</code> dan placeholder hanya petunjuk. <code>link</code> di baris terpilih hanya 3.9:1 di atas <code>brand-tint</code>; bar dan lingkaran seleksi tetap menjadi penanda utamanya.</div>
+</section>
+<section id="tipografi" class="sec"><h2>Tipografi</h2>
+<p class="lead">Satu keluarga, <code>--font-sans</code>: Segoe UI, lalu Tahoma dan sans sistem. Hierarki dibawa oleh berat (400/600). Jangan pernah di bawah 11px.</p>
+<div class="tys"><div class="ty"><div class="ty__s" style="font:600 22px/29px var(--font-sans)">Standard view</div><div class="ty__m"><code>--text-page-title</code><span>22px / 29px · 600</span><span>Nama view di list page, dengan chevron pemilih view. Satu per halaman.</span></div></div><div class="ty"><div class="ty__s" style="font:600 12px/33px var(--font-sans)">Finance and Operations</div><div class="ty__m"><code>--text-app-title</code><span>12px / 33px · 600</span><span>Nama produk di top bar, warna on-brand.</span></div></div><div class="ty"><div class="ty__s" style="font:600 12px/28px var(--font-sans)">Purchase requisition</div><div class="ty__m"><code>--text-tab-label</code><span>12px / 28px · 600</span><span>Tab action pane (Purchase requisition, Financials, Options).</span></div></div><div class="ty"><div class="ty__s" style="font:400 12px/18px var(--font-sans)">Pengadaan TV untuk Monitoring CCTV</div><div class="ty__m"><code>--text-body</code><span>12px / 18px · 400</span><span>Sel grid, nilai field, label perintah, caption form, item menu.</span></div></div><div class="ty"><div class="ty__s" style="font:600 11px/16.5px var(--font-sans)">Requester</div><div class="ty__m"><code>--text-label</code><span>11px / 16.5px · 600</span><span>Label field di atas input (ink-secondary); judul grup flyout (ink).</span></div></div><div class="ty"><div class="ty__s" style="font:600 11px/15px var(--font-sans)">Purchase requisition</div><div class="ty__m"><code>--text-column-header</code><span>11px / 15px · 600</span><span>Header kolom grid, dipotong dengan elipsis.</span></div></div><div class="ty"><div class="ty__s" style="font:600 11px/19px var(--font-sans)">MA</div><div class="ty__m"><code>--text-chip</code><span>11px / 19px · 600</span><span>Chip entitas legal di top bar.</span></div></div></div>
+<div class="code"><div class="code__bar"><span class="code__t">CSS</span><button class="copy" type="button">Copy</button></div><pre><code>.title { font: var(--text-page-title); }
+.cell  { font: var(--text-body); color: var(--ink); }
+label  { font: var(--text-label); color: var(--ink-secondary); }</code></pre></div>
+</section>
+<section id="spacing" class="sec"><h2>Spacing dan ukuran</h2>
+<p class="lead">Skala setengah langkah 3.5px. Pakai nilai persis ini dan jangan dibulatkan ke 4/8. Bar di bawah digambar 4× ukuran asli.</p>
+<div class="scroll"><table class="t"><thead><tr><th>Token</th><th>Nilai</th><th>Skala</th><th>Dipakai untuk</th></tr></thead><tbody><tr><td><code>--space-0_5</code></td><td class="num">3.5px</td><td><span class="bar" style="width:calc(var(--space-0_5) * 4)"></span></td><td>Padding samping chip company; jarak ikon yang rapat.</td></tr><tr><td><code>--space-1</code></td><td class="num">7px</td><td><span class="bar" style="width:calc(var(--space-1) * 4)"></span></td><td>Jarak label perintah, padding samping input, margin luar action pane, jarak tab.</td></tr><tr><td><code>--space-1_5</code></td><td class="num">10.5px</td><td><span class="bar" style="width:calc(var(--space-1_5) * 4)"></span></td><td>Padding kanan ikon nav.</td></tr><tr><td><code>--space-2</code></td><td class="num">14px</td><td><span class="bar" style="width:calc(var(--space-2) * 4)"></span></td><td>Jarak antar kontrol filter; jarak grup di flyout.</td></tr><tr><td><code>--space-2_5</code></td><td class="num">18px</td><td><span class="bar" style="width:calc(var(--space-2_5) * 4)"></span></td><td>Inset kiri konten halaman dari gutter nav (52px dari tepi jendela).</td></tr><tr><td><code>--space-4</code></td><td class="num">28px</td><td><span class="bar" style="width:calc(var(--space-4) * 4)"></span></td><td>Padding kiri pencarian top bar (ruang untuk glyph cari); jarak kolom flyout.</td></tr></tbody></table></div>
+<h3>Tinggi tetap</h3>
+<p>Tinggi kontrol diukur dari halaman sumber dan tidak diubah per layar.</p>
+<div class="scroll"><table class="t"><thead><tr><th>Token</th><th>Nilai</th><th>Dipakai untuk</th></tr></thead><tbody><tr><td><code>--h-topbar</code></td><td class="num">33px</td><td>Tinggi top bar.</td></tr><tr><td><code>--h-commandbar</code></td><td class="num">28px</td><td>Baris action pane, tombol perintah, sel ikon nav.</td></tr><tr><td><code>--h-row</code></td><td class="num">24px</td><td>Tinggi baris grid (header 23px).</td></tr><tr><td><code>--h-input</code></td><td class="num">21px</td><td>Text field, lookup, pencarian top bar.</td></tr><tr><td><code>--w-gutter</code></td><td class="num">34px</td><td>Lebar gutter nav kiri (tertutup) dan gutter FactBox kanan.</td></tr><tr><td><code>--h-avatar</code></td><td class="num">27px</td><td>Diameter avatar inisial.</td></tr></tbody></table></div>
+<h3 id="radius">Radius</h3>
+<p><code>radius-md</code> untuk setiap kontrol, <code>radius-lg</code> untuk kontainer mengambang. Grid dan region halaman tetap bersudut siku.</p>
+<div class="bxs"><div class="bx"><span class="bx__s" style="border-radius:var(--radius-sm)"></span><code>--radius-sm</code><span class="num">2px</span><span>Checkbox, indikator kecil.</span></div><div class="bx"><span class="bx__s" style="border-radius:var(--radius-md)"></span><code>--radius-md</code><span class="num">4px</span><span>Input, tombol, chip company, pencarian top bar, fokus sel grid.</span></div><div class="bx"><span class="bx__s" style="border-radius:var(--radius-lg)"></span><code>--radius-lg</code><span class="num">8px</span><span>Kontainer action pane, flyout, callout.</span></div><div class="bx"><span class="bx__s" style="border-radius:var(--radius-full)"></span><code>--radius-full</code><span class="num">9999px</span><span>Avatar, lingkaran seleksi baris.</span></div></div>
+<h3 id="elevasi">Elevasi</h3>
+<p>Hanya empat level ini yang boleh punya bayangan. Selain itu, datar.</p>
+<div class="bxs"><div class="bx"><span class="bx__s bx__s--sh" style="box-shadow:var(--shadow-4)"></span><code>--shadow-4</code><span>Action pane, kartu.</span></div><div class="bx"><span class="bx__s bx__s--sh" style="box-shadow:var(--shadow-8)"></span><code>--shadow-8</code><span>Tooltip, callout header kolom, dropdown.</span></div><div class="bx"><span class="bx__s bx__s--sh" style="box-shadow:var(--shadow-16)"></span><code>--shadow-16</code><span>Flyout tab action pane, flyout nav pane, menu.</span></div><div class="bx"><span class="bx__s bx__s--sh" style="box-shadow:var(--shadow-64)"></span><code>--shadow-64</code><span>Dialog dan panel slide-in.</span></div></div>
+</section>
+<section id="ikon" class="sec"><h2>Ikon</h2>
+<p class="lead">Ikon garis di grid 16px, stroke 1.25px, ujung bulat. Ikon perintah berwarna <code>brand</code>; ikon navigasi dan utilitas memakai <code>ink-strong</code>, atau <code>on-brand</code> di top bar. Klik ikon untuk menyalin pemanggilnya.</p>
+<div class="ob icons" id="icons"></div>
+<div class="callout"><b>Untuk produksi.</b> Set ini hanya placeholder. Ganti dengan Fluent UI System Icons (lisensi MIT, gaya Regular, 16px), yang berat dan bentuknya cocok. Logo Orbit belum ada; top bar menulis "Orbit" dalam <code>app-title</code>.</div>
+</section>
+<section id="c-TopBar" class="sec"><div class="grp">Shell</div><h2>Top bar</h2>
+<p class="lead">Header global Orbit: peluncur aplikasi, nama produk, pencarian halaman, chip entitas legal, ikon sistem, dan pengguna yang sedang masuk.</p>
+<figure class="demo">
+<figcaption><span>Pencarian, pengganti company, notifikasi</span><a href="previews/TopBar.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/TopBar.html" title="Preview Top bar" style="height:240px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;header class=&quot;ob-topbar&quot; style=&quot;border-radius:var(--radius-md)&quot;&gt;
+&lt;button class=&quot;ob-topbar__waffle&quot; aria-label=&quot;App launcher&quot; data-tip=&quot;App launcher&quot;&gt;&lt;span data-icon=&quot;waffle&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;span class=&quot;ob-topbar__title&quot;&gt;Orbit&lt;/span&gt;
+&lt;div class=&quot;ob-topbar__search&quot;&gt;&lt;div class=&quot;ob-search&quot; id=&quot;ps&quot;&gt;&lt;span data-icon=&quot;search&quot;&gt;&lt;/span&gt;&lt;input placeholder=&quot;Search for a page&quot; aria-label=&quot;Search for a page&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-topbar__right&quot;&gt;&lt;button class=&quot;ob-chip&quot; id=&quot;co&quot; data-tip=&quot;Legal entity&quot;&gt;MA&lt;/button&gt;
+&lt;button class=&quot;ob-topbar__icon&quot; id=&quot;bell&quot; aria-label=&quot;Notifications&quot; data-tip=&quot;Notifications&quot;&gt;&lt;span data-icon=&quot;bell&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ob-badge&quot;&gt;2&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-topbar__icon&quot; aria-label=&quot;Settings&quot; data-tip=&quot;Settings&quot;&gt;&lt;span data-icon=&quot;gear&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-topbar__icon&quot; aria-label=&quot;Help&quot; data-tip=&quot;Help&quot;&gt;&lt;span data-icon=&quot;help&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;span class=&quot;ob-avatar&quot; data-tip=&quot;Admin&quot; data-tip-desc=&quot;Signed in&quot;&gt;AD&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;&lt;p style=&quot;margin:10px 2px 0;color:var(--ink-secondary)&quot;&gt;Type in the search, click MA or the bell, hover the icons.&lt;/p&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var pages=[&#x27;All purchase requisitions&#x27;,&#x27;All purchase orders&#x27;,&#x27;Purchase order lines&#x27;,&#x27;Post product receipt&#x27;,&#x27;Vendors&#x27;];var a=document.getElementById(&#x27;ps&#x27;),i=a.querySelector(&#x27;input&#x27;);
+i.addEventListener(&#x27;input&#x27;,function(){var q=i.value.trim().toLowerCase();if(!q){O.closePopup();return}var h=pages.filter(function(p){return p.toLowerCase().indexOf(q)&gt;-1});O.openMenu(a,h.length?h.map(function(p){return{label:p,hint:&#x27;Page&#x27;}}):[{label:&#x27;No pages found&#x27;,disabled:true}],{restoreFocus:false})});
+var co=document.getElementById(&#x27;co&#x27;);O.menu(co,function(){return [{heading:&#x27;Legal entity&#x27;}].concat([&#x27;MA&#x27;,&#x27;MB&#x27;,&#x27;MC&#x27;].map(function(c){return{label:c,checked:co.textContent===c,onSelect:function(){co.textContent=c}}}))},{align:&#x27;right&#x27;});
+O.menu(document.getElementById(&#x27;bell&#x27;),[{heading:&#x27;Notifications&#x27;},{label:&#x27;PR26.2383 was rejected&#x27;,hint:&#x27;2h&#x27;},{label:&#x27;PR26.2449 needs approval&#x27;,hint:&#x27;1d&#x27;}],{align:&#x27;right&#x27;});
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Nama produk, daftar halaman untuk pencarian, entitas legal, notifikasi, dan inisial pengguna.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Peluncur aplikasi (waffle) di sel <code>w-gutter</code> × <code>h-topbar</code>, sejajar dengan gutter navigasi.</li><li>Nama produk dalam <code>app-title</code> (12px/600) di atas <code>brand</code>.</li><li>"Search for a page": field 357px di tengah, isi <code>surface-gutter</code>, <code>radius-md</code>. Mengetik membuka menu halaman yang cocok (<code>Orbit.openMenu</code>); ↓ masuk ke menu, Enter membuka, Esc menutup. Yang dicari adalah halaman, bukan record.</li><li>Chip entitas legal: isi <code>brand-tint-soft</code>, border <code>brand-tint-border</code>, label <code>brand</code>. Menu rata kanan berisi daftar entitas dengan centang pada yang aktif.</li><li>Tombol ikon lebar 32px, hover <code>brand-hover</code>, masing-masing dengan tooltip: notifikasi (badge jumlah <code>danger</code>, membuka Menu), pengaturan, bantuan.</li><li>Avatar inisial berdiameter <code>h-avatar</code> dengan isi <code>brand-tint-border</code>.</li></ul><div class="dd"><div class="dd__do"><b>Lakukan</b><p>Pertahankan tinggi <code>h-topbar</code> (33px) dan posisikan tetap di atas setiap halaman.</p></div><div class="dd__dont"><b>Hindari</b><p>Jangan taruh perintah level halaman di top bar. Tempatnya di Action pane.</p></div></div>
+</section>
+<section id="c-NavPane" class="sec"><div class="grp">Shell</div><h2>Nav pane</h2>
+<p class="lead">Gutter kiri Orbit: rail ikon yang bisa dibuka menjadi Home, Favorites, Recent, Workspaces dan Modules. Setiap modul membuka menu halaman multi-kolom.</p>
+<figure class="demo">
+<figcaption><span>Klik hamburger; judul seksi bisa dilipat</span><a href="previews/NavPane.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/NavPane.html" title="Preview Nav pane" style="height:346px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div id=&quot;nav&quot; class=&quot;ob-shell-nav&quot; style=&quot;position:relative;display:flex;height:300px;align-items:stretch&quot;&gt;
+&lt;nav class=&quot;ob-gutter&quot;&gt;&lt;button class=&quot;ob-gutter__btn&quot; data-nav-toggle aria-label=&quot;Expand navigation&quot; data-tip=&quot;Expand navigation&quot;&gt;&lt;span data-icon=&quot;menu&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;ob-gutter__btn&quot; aria-label=&quot;Home&quot; data-tip=&quot;Home&quot;&gt;&lt;span data-icon=&quot;home&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;ob-gutter__btn&quot; aria-label=&quot;Favorites&quot; data-tip=&quot;Favorites&quot;&gt;&lt;span data-icon=&quot;star&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;ob-gutter__btn&quot; aria-label=&quot;Recent&quot; data-tip=&quot;Recent&quot;&gt;&lt;span data-icon=&quot;clock&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;ob-gutter__btn&quot; aria-label=&quot;Workspaces&quot; data-tip=&quot;Workspaces&quot;&gt;&lt;span data-icon=&quot;board&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;ob-gutter__btn&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Modules&quot; data-tip=&quot;Modules&quot;&gt;&lt;span data-icon=&quot;list&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/nav&gt;
+&lt;div class=&quot;ob-navpane&quot;&gt;&lt;button class=&quot;ob-navpane__item&quot; data-nav-toggle aria-label=&quot;Collapse navigation&quot; style=&quot;border:0;background:none;font:inherit&quot;&gt;&lt;span data-icon=&quot;menu&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;ob-navpane__item&quot;&gt;&lt;span data-icon=&quot;home&quot;&gt;&lt;/span&gt;Home&lt;/div&gt;&lt;div class=&quot;ob-navpane__item&quot;&gt;&lt;span data-icon=&quot;star&quot;&gt;&lt;/span&gt;Favorites&lt;span data-icon=&quot;chev&quot; class=&quot;chev&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ob-navpane__item&quot;&gt;&lt;span data-icon=&quot;list&quot;&gt;&lt;/span&gt;Modules&lt;span data-icon=&quot;chev&quot; class=&quot;chev&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ob-navpane__sub&quot;&gt;Accounts payable&lt;/div&gt;&lt;div class=&quot;ob-navpane__sub&quot;&gt;Budgeting&lt;/div&gt;&lt;div class=&quot;ob-navpane__sub&quot; style=&quot;background:var(--surface-hover)&quot;&gt;Procurement and sourcing&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-modmenu&quot; style=&quot;flex:1;margin-left:12px;box-shadow:var(--shadow-16);border-radius:var(--radius-lg);overflow:auto&quot;&gt;
+&lt;h4 data-section&gt;&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;Purchase requisitions&lt;/h4&gt;&lt;a href=&quot;#&quot;&gt;All purchase requisitions&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Purchase requisitions prepared by me&lt;/a&gt;
+&lt;h4 data-section&gt;&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;Purchase orders&lt;/h4&gt;&lt;a href=&quot;#&quot;&gt;All purchase orders&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Purchase order lines&lt;/a&gt;
+&lt;h4 data-section&gt;&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;Receiving products&lt;/h4&gt;&lt;a href=&quot;#&quot;&gt;Post product receipt&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Receipts list&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+O.navPane(document.getElementById(&#x27;nav&#x27;));document.querySelectorAll(&#x27;a[href=&quot;#&quot;]&#x27;).forEach(function(a){a.addEventListener(&#x27;click&#x27;,function(e){e.preventDefault()})});
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Favorit dan halaman terakhir pengguna, daftar workspace, dan pohon modul (modul → seksi → link halaman). Bungkus rail dan pane dalam <code>.ob-shell-nav</code>, tandai tombol toggle dengan <code>data-nav-toggle</code> dan judul seksi dengan <code>data-section</code>, lalu panggil <code>Orbit.navPane(root)</code>.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Tertutup: rail <code>w-gutter</code> (34px) di <code>surface-gutter</code>, ikon <code>ink-strong</code>, tiap sel setinggi <code>h-commandbar</code>, dengan tooltip. Hamburger membuka pane di atas halaman dengan <code>shadow-16</code>; klik hamburger lagi atau klik di luar untuk menutup.</li><li>Terbuka: sekitar 210px, baris berisi ikon, label, dan chevron. Hover <code>surface-hover</code>; modul aktif diberi bar <code>brand</code> 3px.</li><li>Menu modul: judul seksi (12px/600) dilipat atau dibuka dengan klik, Enter, atau Space (chevron berputar). Link halaman memakai warna <code>link</code>, dalam kolom sebanyak yang muat.</li></ul><div class="dd"><div class="dd__dont"><b>Hindari</b><p>Jangan bersarang lebih dalam dari modul → seksi → subseksi → halaman.</p></div></div>
+</section>
+<section id="c-ActionPane" class="sec"><div class="grp">Commands</div><h2>Action pane</h2>
+<p class="lead">Bar perintah halaman: strip putih mengambang berisi perintah record yang umum, lalu tab yang membuka flyout berisi aksi yang dikelompokkan.</p>
+<figure class="demo">
+<figcaption><span>Klik tab untuk membuka flyout; Esc menutup</span><a href="previews/ActionPane.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/ActionPane.html" title="Preview Action pane" style="height:216px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div class=&quot;ob-actionpane&quot; id=&quot;pane&quot;&gt;&lt;div class=&quot;ob-actionpane__bar&quot;&gt;
+&lt;button class=&quot;ob-cmd ob-cmd--icon&quot; aria-label=&quot;Back&quot; data-tip=&quot;Back&quot;&gt;&lt;span data-icon=&quot;back&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-cmd&quot; data-tip=&quot;New&quot; data-tip-desc=&quot;Create a record (Alt+N).&quot;&gt;&lt;span data-icon=&quot;plus&quot;&gt;&lt;/span&gt;New&lt;/button&gt;
+&lt;button class=&quot;ob-cmd&quot; disabled&gt;&lt;span data-icon=&quot;trash&quot;&gt;&lt;/span&gt;Delete&lt;/button&gt;
+&lt;button class=&quot;ob-cmd&quot; id=&quot;wf&quot;&gt;&lt;span data-icon=&quot;flow&quot;&gt;&lt;/span&gt;Workflow&lt;span data-icon=&quot;chev&quot; class=&quot;dd&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-cmd&quot;&gt;Print&lt;/button&gt;&lt;span class=&quot;ob-actionpane__sep&quot;&gt;&lt;/span&gt;
+&lt;button class=&quot;ob-tab&quot; data-flyout=&quot;f1&quot;&gt;Purchase requisition&lt;/button&gt;&lt;button class=&quot;ob-tab&quot; data-flyout=&quot;f2&quot;&gt;Financials&lt;/button&gt;&lt;button class=&quot;ob-tab&quot; data-flyout=&quot;f3&quot;&gt;Options&lt;/button&gt;
+&lt;button class=&quot;ob-cmd ob-cmd--icon&quot; aria-label=&quot;Search actions&quot; data-tip=&quot;Search for an action&quot;&gt;&lt;span data-icon=&quot;search&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;span class=&quot;ob-actionpane__spacer&quot;&gt;&lt;/span&gt;
+&lt;button class=&quot;ob-cmd ob-cmd--icon&quot; aria-label=&quot;Refresh&quot; data-tip=&quot;Refresh&quot;&gt;&lt;span data-icon=&quot;refresh&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout&quot; id=&quot;f1&quot; hidden&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Maintain&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Edit&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Edit in grid&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Actions&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot; disabled&gt;Create request for quotation&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Summary&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Totals&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Copy&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Copy lines&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;History&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot; disabled&gt;Compare to recent version&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-flyout&quot; id=&quot;f2&quot; hidden&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Budget&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Check budget&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Distributions&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Distribute amounts&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-flyout&quot; id=&quot;f3&quot; hidden&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Page options&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Personalize this page&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Export to Excel&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+O.actionPane(document.getElementById(&#x27;pane&#x27;));O.menu(document.getElementById(&#x27;wf&#x27;),[{label:&#x27;Submit&#x27;},{label:&#x27;Recall&#x27;,disabled:true},{separator:true},{label:&#x27;View history&#x27;}]);
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Perintah untuk entitas utama halaman, dan untuk setiap tab sebuah flyout: <code>&lt;button class="ob-tab" data-flyout="id"&gt;</code> plus <code>&lt;div class="ob-flyout" id="id" hidden&gt;</code> dengan kolom <code>.ob-flyout__group</code>. Lalu panggil <code>Orbit.actionPane(pane)</code>.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Kontainer: <code>surface</code>, <code>radius-lg</code>, <code>shadow-4</code>, margin <code>space-1</code>, tinggi <code>h-commandbar</code>.</li><li>Tombol kembali, lalu perintah standar: New, Delete, Workflow ▾ (sebuah Menu), Print. Ikon <code>brand</code>, label <code>ink</code> (<code>body</code>).</li><li>Tab memakai <code>tab-label</code>. Klik tab membuka flyout di bawah bar dan tab itu mendapat garis bawah <code>brand</code> 2px. Klik tab yang sama, tab lain, di luar pane, sebuah item, atau Esc akan menutupnya.</li><li>Ikon cari setelah tab untuk mencari aksi berdasarkan nama; utilitas (refresh, buka di jendela baru) di sisi kanan.</li><li>Perintah yang butuh seleksi (Delete, Workflow, Copy, Totals) nonaktif sampai ada baris terpilih, dan tetap di tempatnya dalam <code>ink-disabled</code>. Shortcut: Alt+N untuk New, Alt+Delete untuk Delete (dengan dialog konfirmasi).</li></ul><div class="dd"><div class="dd__dont"><b>Hindari</b><p>Jangan taruh aksi save/submit utama di dalam flyout.</p></div></div>
+</section>
+<section id="c-CommandButton" class="sec"><div class="grp">Commands</div><h2>Command button</h2>
+<p class="lead">Tombol datar tanpa border di dalam action pane dan toolbar.</p>
+<figure class="demo">
+<figcaption><span>Normal, hover, menu, nonaktif, ikon saja</span><a href="previews/CommandButton.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/CommandButton.html" title="Preview Command button" style="height:240px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div class=&quot;ob-actionpane&quot; style=&quot;display:inline-block&quot;&gt;&lt;div class=&quot;ob-actionpane__bar&quot;&gt;
+&lt;button class=&quot;ob-cmd&quot; data-tip=&quot;New&quot; data-tip-desc=&quot;Alt+N&quot;&gt;&lt;span data-icon=&quot;plus&quot;&gt;&lt;/span&gt;New&lt;/button&gt;&lt;button class=&quot;ob-cmd&quot; id=&quot;wf&quot;&gt;&lt;span data-icon=&quot;flow&quot;&gt;&lt;/span&gt;Workflow&lt;span data-icon=&quot;chev&quot; class=&quot;dd&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;ob-cmd&quot; disabled&gt;&lt;span data-icon=&quot;print&quot;&gt;&lt;/span&gt;Print&lt;/button&gt;&lt;button class=&quot;ob-cmd ob-cmd--icon&quot; aria-label=&quot;Refresh&quot; data-tip=&quot;Refresh&quot;&gt;&lt;span data-icon=&quot;refresh&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+O.menu(document.getElementById(&#x27;wf&#x27;),[{label:&#x27;Submit&#x27;},{label:&#x27;Recall&#x27;,disabled:true},{label:&#x27;Approve&#x27;,disabled:true},{separator:true},{label:&#x27;View history&#x27;}]);
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Label, ikon 16px opsional (warna <code>brand</code>), dan untuk perintah menu: chevron di belakang plus <code>Orbit.menu(button, items)</code>.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Tinggi <code>h-commandbar</code>, padding kanan <code>space-1</code>, bentuk hover <code>radius-md</code>.</li><li>Hover <code>surface-hover</code>; ditekan <code>border</code>; fokus keyboard outline 1px <code>ink</code>.</li><li>Nonaktif: label dan ikon <code>ink-disabled</code>, tanpa hover.</li><li>Perintah menu terbuka dengan klik atau ↓ (lihat Menu).</li><li>Perintah ikon saja wajib punya <code>aria-label</code> dan tooltip (<code>data-tip</code>).</li></ul>
+</section>
+<section id="c-Button" class="sec"><div class="grp">Commands</div><h2>Button</h2>
+<p class="lead">Tombol berborder untuk dialog, callout, dan form. Pakai primary untuk satu aksi yang mengeksekusi.</p>
+<figure class="demo">
+<figcaption><span>Primary, default, nonaktif. Tekan Tab untuk melihat fokus</span><a href="previews/Button.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/Button.html" title="Preview Button" style="height:76px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div style=&quot;display:flex;gap:8px;align-items:center&quot;&gt;&lt;button class=&quot;ob-btn ob-btn--primary&quot;&gt;Apply&lt;/button&gt;&lt;button class=&quot;ob-btn ob-btn--default&quot;&gt;Clear&lt;/button&gt;&lt;button class=&quot;ob-btn ob-btn--primary&quot; disabled&gt;Disabled&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Label kata kerja pendek: Apply, OK, Clear, Cancel.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Primary: isi <code>brand</code>, label <code>on-brand</code>, 12px/600, <code>radius-md</code>. Hover <code>brand-hover</code>, ditekan <code>brand-pressed</code>. Fokus menggambar ring 1px <code>on-brand</code> 2px di dalam isi.</li><li>Default: isi <code>surface</code>, border 1px <code>ink-secondary</code>, label <code>ink</code>. Hover <code>surface-hover</code>.</li><li>Nonaktif: isi <code>surface-gutter</code>, label <code>ink-disabled</code>.</li></ul><div class="dd"><div class="dd__do"><b>Lakukan</b><p>Taruh tombol primary pertama (kiri), seperti di callout filter kolom: Apply, lalu Clear.</p></div><div class="dd__dont"><b>Hindari</b><p>Jangan ada dua tombol primary dalam satu grup.</p></div></div>
+</section>
+<section id="c-Menu" class="sec"><div class="grp">Commands</div><h2>Menu</h2>
+<p class="lead">Daftar dropdown di balik tombol menu (Workflow ▾, pemilih view, chip company, notifikasi) dan elemen lain yang butuh daftar pilihan pendek.</p>
+<figure class="demo">
+<figcaption><span>Klik, atau fokus lalu tekan ↓</span><a href="previews/Menu.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/Menu.html" title="Preview Menu" style="height:246px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div style=&quot;display:flex;gap:16px;align-items:center;flex-wrap:wrap&quot;&gt;
+&lt;button class=&quot;ob-viewsel&quot; id=&quot;v&quot;&gt;&lt;span id=&quot;vn&quot;&gt;Standard view&lt;/span&gt;&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div class=&quot;ob-actionpane&quot; style=&quot;display:inline-block;margin:0&quot;&gt;&lt;div class=&quot;ob-actionpane__bar&quot;&gt;&lt;button class=&quot;ob-cmd&quot; id=&quot;wf&quot;&gt;&lt;span data-icon=&quot;flow&quot;&gt;&lt;/span&gt;Workflow&lt;span data-icon=&quot;chev&quot; class=&quot;dd&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;button class=&quot;ob-btn ob-btn--default&quot; id=&quot;more&quot;&gt;More options&lt;/button&gt;&lt;/div&gt;
+&lt;p style=&quot;color:var(--ink-secondary);margin:10px 0 0&quot;&gt;Click, or focus and press ↓. Arrows move, Enter chooses, Esc closes.&lt;/p&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var cur=&#x27;Standard view&#x27;;O.menu(document.getElementById(&#x27;v&#x27;),function(){return [{heading:&#x27;Views&#x27;}].concat([&#x27;Standard view&#x27;,&#x27;My open requisitions&#x27;,&#x27;Rejected and drafts&#x27;].map(function(x){return{label:x,checked:x===cur,onSelect:function(){cur=x;document.getElementById(&#x27;vn&#x27;).textContent=x}}})).concat([{separator:true},{label:&#x27;Save as…&#x27;},{label:&#x27;Manage my views&#x27;,disabled:true}])});
+O.menu(document.getElementById(&#x27;wf&#x27;),[{label:&#x27;Submit&#x27;},{label:&#x27;Recall&#x27;,disabled:true},{separator:true},{label:&#x27;View history&#x27;}]);
+O.menu(document.getElementById(&#x27;more&#x27;),[{label:&#x27;Copy&#x27;,hint:&#x27;Ctrl+C&#x27;},{label:&#x27;Export to Excel&#x27;},{label:&#x27;Delete&#x27;,disabled:true}]);
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p><code>Orbit.menu(button, items, { align, onSelect })</code>. <code>items</code> berupa array, atau fungsi yang mengembalikan array agar selalu mencerminkan state terkini, berisi <code>{ label, onSelect, checked, disabled, hint }</code>, <code>{ heading }</code> atau <code>{ separator: true }</code>. <code>Orbit.openMenu(anchor, items, opts)</code> membuka menu langsung, misalnya di bawah kotak pencarian.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Popup: <code>surface</code>, <code>radius-lg</code>, <code>shadow-16</code>, lebar 180–320px, di bawah trigger (atau di atasnya bila dekat tepi bawah), rata kiri atau <code>align: 'right'</code>.</li><li>Item setinggi 26px, 12px <code>ink</code>; hover dan fokus keyboard <code>surface-hover</code>. Centang <code>brand</code> menandai pilihan aktif; hint di kanan dalam 11px <code>ink-secondary</code>; heading 11px semibold <code>ink-secondary</code>; item nonaktif tetap terlihat dalam <code>ink-disabled</code>.</li><li>Klik membuka dan menutup. ↓ pada trigger membuka dengan item pertama terfokus; ↑ ↓ Home End berpindah; Enter atau klik memilih dan menutup; Esc menutup dan mengembalikan fokus ke trigger; Tab atau klik di luar menutup. Hanya satu popup terbuka dalam satu waktu.</li></ul>
+</section>
+<section id="c-TextField" class="sec"><div class="grp">Inputs</div><h2>Text field dan lookup</h2>
+<p class="lead">Field teks biasa dan lookup: field dengan daftar record yang valid, type-ahead, dan validasi.</p>
+<figure class="demo">
+<figcaption><span>Ketik &quot;ri&quot;, tekan ↓/Enter, atau coba nilai yang tidak ada</span><a href="previews/TextField.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/TextField.html" title="Preview Text field dan lookup" style="height:246px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div style=&quot;display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:flex-start&quot;&gt;
+&lt;div class=&quot;ob-field&quot;&gt;&lt;label for=&quot;r&quot;&gt;Requester&lt;/label&gt;&lt;div class=&quot;ob-input&quot; id=&quot;rf&quot;&gt;&lt;input id=&quot;r&quot;&gt;&lt;button class=&quot;ob-input__btn&quot; aria-label=&quot;Open requester lookup&quot;&gt;&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-field&quot;&gt;&lt;label for=&quot;p&quot;&gt;Project ID&lt;/label&gt;&lt;div class=&quot;ob-input&quot; id=&quot;pf&quot; style=&quot;width:120px&quot;&gt;&lt;input id=&quot;p&quot; placeholder=&quot;Try MA009&quot;&gt;&lt;button class=&quot;ob-input__btn&quot; aria-label=&quot;Open project lookup&quot;&gt;&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-field&quot;&gt;&lt;label for=&quot;n&quot;&gt;Name&lt;/label&gt;&lt;div class=&quot;ob-input&quot;&gt;&lt;input id=&quot;n&quot; value=&quot;Kalibrasi Chiller&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-field&quot;&gt;&lt;label for=&quot;c&quot;&gt;Read only&lt;/label&gt;&lt;div class=&quot;ob-input ob-input--disabled&quot;&gt;&lt;input id=&quot;c&quot; value=&quot;Widia&quot; disabled&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p style=&quot;color:var(--ink-secondary);margin:10px 0 0&quot;&gt;Type &quot;ri&quot;, press ↓/Enter, or click the chevron. An unknown value turns the field invalid when you leave it.&lt;/p&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+O.lookup(document.getElementById(&#x27;rf&#x27;),{options:[{value:&#x27;Andi&#x27;,label:&#x27;Finance analyst&#x27;},{value:&#x27;Rizky&#x27;,label:&#x27;Building engineer&#x27;},{value:&#x27;Sari&#x27;,label:&#x27;Procurement officer&#x27;},{value:&#x27;Widia&#x27;,label:&#x27;Facility admin&#x27;}],valueLabel:&#x27;Requester&#x27;,descLabel:&#x27;Role&#x27;,noun:&#x27;Requester&#x27;});
+O.lookup(document.getElementById(&#x27;pf&#x27;),{options:[{value:&#x27;MA001&#x27;,label:&#x27;Menara Astra tower 1&#x27;},{value:&#x27;MA002&#x27;,label:&#x27;Menara Astra tower 2&#x27;},{value:&#x27;MA003&#x27;,label:&#x27;Menara Astra tower 3&#x27;}],valueLabel:&#x27;Project ID&#x27;,descLabel:&#x27;Name&#x27;,noun:&#x27;Project&#x27;});
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Label (di atas, gaya <code>label</code> warna <code>ink-secondary</code>), nilai, dan untuk lookup daftar nilai valid beserta deskripsinya: <code>Orbit.lookup(field, { options: [{ value, label }], valueLabel, descLabel, noun, onChange })</code>.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Kotak: <code>h-input</code> (21px), border 1px <code>ink-secondary</code>, <code>radius-md</code>, <code>surface</code>, nilai 12px <code>ink</code>. Hover: border <code>ink</code>. Fokus: border dan ring dalam <code>brand</code>.</li><li>Daftar lookup: mini grid dua kolom (nilai, deskripsi) di bawah field, <code>shadow-8</code>, maksimal 220px lalu scroll. Baris aktif memakai tampilan baris terpilih.</li><li>Type-ahead: mengetik membuka daftar yang difilter ke nilai yang diawali teks, atau deskripsi yang mengandung teks.</li><li>↓ membuka daftar atau turun; ↑ naik; Enter memilih; Esc menutup; tombol chevron membuka dan menutup.</li><li>Meninggalkan field (atau Enter) dengan nilai yang tidak ada di daftar memberi state invalid: border <code>danger</code>, isi <code>danger-bg</code>, dan pesan "&lt;Noun&gt; X does not exist." 11px <code>danger</code> di bawahnya. Nilai yang dikenal dikoreksi ke kapitalisasi yang tepat. <code>onChange</code> terpanggil dengan nilai, atau '' saat dikosongkan.</li><li>Read-only: isi <code>surface-gutter</code>, tanpa border, teks <code>ink-disabled</code>.</li></ul>
+</section>
+<section id="c-PageHeader" class="sec"><div class="grp">Page</div><h2>Page header</h2>
+<p class="lead">Nama daftar (form caption) dan view tersimpan yang aktif sebagai judul besar yang membuka menu view.</p>
+<figure class="demo">
+<figcaption><span>Caption dan pemilih view dengan tooltip</span><a href="previews/PageHeader.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/PageHeader.html" title="Preview Page header" style="height:196px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div class=&quot;ob-pagehead&quot; style=&quot;padding:0&quot;&gt;&lt;div class=&quot;ob-pagehead__caption&quot;&gt;All purchase requisitions&lt;/div&gt;
+&lt;button class=&quot;ob-viewsel&quot; id=&quot;v&quot; data-tip=&quot;Standard view&quot; data-tip-desc=&quot;Standard view - this is the default view&quot;&gt;&lt;span id=&quot;vn&quot;&gt;Standard view&lt;/span&gt;&lt;span id=&quot;vd&quot; style=&quot;color:var(--brand)&quot;&gt;&lt;/span&gt;&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;button class=&quot;ob-linkbtn&quot; id=&quot;ch&quot; style=&quot;margin-top:10px&quot;&gt;Change a filter (marks the view as unsaved)&lt;/button&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var cur=&#x27;Standard view&#x27;,v=document.getElementById(&#x27;v&#x27;);O.menu(v,function(){return [{heading:&#x27;Views&#x27;}].concat([&#x27;Standard view&#x27;,&#x27;My open requisitions&#x27;].map(function(x){return{label:x,checked:x===cur,onSelect:function(){cur=x;document.getElementById(&#x27;vn&#x27;).textContent=x;document.getElementById(&#x27;vd&#x27;).textContent=&#x27;&#x27;;v.setAttribute(&#x27;data-tip&#x27;,x)}}})).concat([{separator:true},{label:&#x27;Save&#x27;,disabled:!document.getElementById(&#x27;vd&#x27;).textContent,onSelect:function(){document.getElementById(&#x27;vd&#x27;).textContent=&#x27;&#x27;}},{label:&#x27;Save as…&#x27;}])});
+document.getElementById(&#x27;ch&#x27;).onclick=function(){document.getElementById(&#x27;vd&#x27;).textContent=&#x27;*&#x27;};
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Caption halaman, view aktif, daftar view tersimpan, dan apa yang diterapkan tiap view (filter, sort, kolom).</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Caption dalam <code>body</code> (12px), di atas judul.</li><li>Judul view dalam <code>page-title</code> (22px/600) dengan chevron. Judul ini sebuah Menu: heading "Views", setiap view dengan centang pada yang aktif, lalu Save (aktif hanya bila ada perubahan belum disimpan), Save as…, Manage my views. Hover atau fokus menampilkan tooltip deskripsi view.</li><li>Mengubah sort, filter, urutan atau lebar kolom menambah asterisk <code>brand</code> setelah nama view, tanda ada perubahan belum disimpan. Memilih view atau menyimpan akan menghapusnya.</li></ul>
+</section>
+<section id="c-Grid" class="sec"><div class="grp">Data</div><h2>Grid</h2>
+<p class="lead">Daftar utama Orbit: baris record yang rapat dengan kolom seleksi, tanda status, key field ber-hyperlink, dan header yang bisa di-sort, difilter, digeser, dan diubah lebarnya.</p>
+<figure class="demo">
+<figcaption><span>Sort, filter, geser dan ubah lebar kolom, multi-select, keyboard</span><a href="previews/Grid.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/Grid.html" title="Preview Grid" style="height:346px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">Pemakaian</button><button role="tab" aria-selected="false" data-i="1">HTML</button><button role="tab" aria-selected="false" data-i="2">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>const g = Orbit.grid(host, {
+  label: &#x27;Purchase requisitions&#x27;,
+  columns: [
+    { key: &#x27;no&#x27;, label: &#x27;Purchase requisition&#x27;, width: 130, link: true },
+    { key: &#x27;name&#x27;, label: &#x27;Name&#x27;, width: 330 }
+  ],
+  rows, height: 400,
+  mark: r =&gt; r.status === &#x27;Closed&#x27;,
+  status: r =&gt; r.status === &#x27;Rejected&#x27; ? &#x27;error&#x27; : r.status === &#x27;Draft&#x27; ? &#x27;warn&#x27; : &#x27;&#x27;,
+  onOpen: r =&gt; openDetails(r)
+});
+g.on(&#x27;select&#x27;, rows =&gt; updateCommands(rows));</code></pre><pre hidden><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div class=&quot;msgs&quot; id=&quot;m&quot; style=&quot;display:grid;gap:4px;margin-bottom:6px&quot;&gt;&lt;/div&gt;&lt;div id=&quot;g&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var g=O.grid(document.getElementById(&#x27;g&#x27;),{label:&#x27;Purchase requisitions&#x27;,columns:[{key:&#x27;no&#x27;,label:&#x27;Purchase requisition&#x27;,width:130,link:true},{key:&#x27;name&#x27;,label:&#x27;Name&#x27;,width:330},{key:&#x27;preparer&#x27;,label:&#x27;Preparer&#x27;,width:80},{key:&#x27;project&#x27;,label:&#x27;Project ID&#x27;,width:80},{key:&#x27;status&#x27;,label:&#x27;Status&#x27;,width:80}],rows:[
+{id:&#x27;1&#x27;,no:&#x27;PR26.2362&#x27;,name:&#x27;Renewal Adobe Pro (2 User), Adobe Standard (9 User)&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;2&#x27;,no:&#x27;PR26.2376&#x27;,name:&#x27;Pengelolaan Air Limbah Januari 2027 - Desember 2027&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;3&#x27;,no:&#x27;PR26.2380&#x27;,name:&#x27;Urinal Screen Periode Oktober 2026&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Approved&#x27;},
+{id:&#x27;4&#x27;,no:&#x27;PR26.2383&#x27;,name:&#x27;Renovasi Lantai Bank Mizuho Indonesia&#x27;,preparer:&#x27;Sari&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Rejected&#x27;},
+{id:&#x27;5&#x27;,no:&#x27;PR26.2389&#x27;,name:&#x27;Pengadaan TV untuk Monitoring CCTV&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;In review&#x27;},
+{id:&#x27;6&#x27;,no:&#x27;PR26.2396&#x27;,name:&#x27;Perbaikan Sept 2026 - II&#x27;,preparer:&#x27;Andi&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;7&#x27;,no:&#x27;PR26.2419&#x27;,name:&#x27;Pengadaan Stiker Stick cone&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Draft&#x27;},
+{id:&#x27;8&#x27;,no:&#x27;PR26.2437&#x27;,name:&#x27;Penggantian Part Lampu Martin&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;}],height:230,mark:function(r){return r.status===&#x27;Closed&#x27;||r.status===&#x27;Approved&#x27;},status:function(r){return r.status===&#x27;Rejected&#x27;?&#x27;error&#x27;:r.status===&#x27;Draft&#x27;?&#x27;warn&#x27;:&#x27;&#x27;},onOpen:function(r){O.message(document.getElementById(&#x27;m&#x27;),&#x27;info&#x27;,&#x27;Opening &#x27;+r.no+&#x27;.&#x27;,{timeout:4000})}});
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Kolom (key field pertama, ditandai <code>link</code>), baris (masing-masing dengan <code>id</code> unik), baris yang mendapat centang posted (<code>mark</code>), tanda status tiap baris (<code>status</code>), dan aksi saat record dibuka (<code>onOpen</code>).</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Frame: border 1px <code>grid-line</code>, <code>surface</code>; header sticky 23px dalam <code>column-header</code>; baris <code>h-row</code> dalam <code>body</code>; footer <code>ink-secondary</code> menghitung record, filter, dan seleksi.</li><li>Kolom seleksi: lingkaran yang muncul saat hover. Baris terpilih berisi <code>brand-tint</code> dengan bar <code>brand</code> 3px dan lingkaran <code>brand</code> terisi. Lingkaran di header memilih atau mengosongkan semua baris yang terlihat.</li><li>Kolom tanda: centang untuk record posted/approved. Tanda status ada di kolom seleksi sampai baris di-hover: <code>xcircle</code> dalam <code>danger</code> (rejected), <code>warn</code> dalam <code>warning</code> (perlu perhatian), <code>okcircle</code> dalam <code>ink-secondary</code> (selesai). Selalu pasangkan tanda dengan kata status.</li><li>Key field adalah <code>link</code> dan hanya itu yang membuka record.</li><li>Tanpa baris yang cocok, grid menampilkan "No records match the current filters" dan link Clear filters.</li></ul><h3>Interaksi</h3><div class="scroll"><table class="t stack"><thead><tr><th>Aksi</th><th>Hasil</th></tr></thead><tbody><tr><td>Hover baris</td><td>Latar <code>surface-hover</code>, lingkaran seleksi muncul</td></tr><tr><td>Klik baris</td><td>Memilih baris itu saja</td></tr><tr><td>Ctrl/⌘-klik, atau klik lingkaran</td><td>Menambah atau melepas baris dari seleksi</td></tr><tr><td>Shift-klik</td><td>Memilih rentang dari baris terakhir yang diklik</td></tr><tr><td>Klik link key, double-click baris, atau Enter</td><td>Membuka record (<code>onOpen</code>)</td></tr><tr><td>Klik header</td><td>Membuka Column menu (sort dan filter)</td></tr><tr><td>Seret header ke header lain</td><td>Memindah kolom; garis <code>brand</code> 2px menandai posisi jatuh</td></tr><tr><td>Seret tepi kanan header</td><td>Mengubah lebar (min 48px); double-click tepi untuk menyesuaikan isi</td></tr><tr><td>↑ ↓ / Home End / PgUp PgDn</td><td>Pindah dan pilih; Shift memperluas; Ctrl pindah tanpa memilih</td></tr><tr><td>Space</td><td>Toggle baris aktif</td></tr><tr><td>Ctrl/⌘+A</td><td>Pilih semua baris yang terlihat</td></tr></tbody></table></div><h3>API instance</h3><div class="scroll"><table class="t stack"><thead><tr><th>Method</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>sort(key, &#x27;asc&#x27;|&#x27;desc&#x27;)</code></td><td>Sort kolom; <code>null</code> untuk reset.</td></tr><tr><td><code>setFilter(key, op, value)</code></td><td>Pasang filter kolom. Operator: contains, notcontains, begins, is, isnot.</td></tr><tr><td><code>setQuickFilter(text, key?)</code></td><td>Filter teks di semua kolom, atau satu kolom.</td></tr><tr><td><code>setPredicate(fn)</code></td><td>Filter bebas, misalnya untuk view tersimpan.</td></tr><tr><td><code>clearFilters()</code></td><td>Hapus semua filter.</td></tr><tr><td><code>moveColumn(from, to, after)</code></td><td>Pindah kolom lewat kode.</td></tr><tr><td><code>selection() / clearSelection()</code></td><td>Baca atau kosongkan seleksi.</td></tr><tr><td><code>addRow(row, select) / removeRows(ids) / updateRow(id, patch)</code></td><td>Ubah data.</td></tr><tr><td><code>focus()</code></td><td>Fokus ke grid untuk navigasi keyboard.</td></tr><tr><td><code>on(event, fn)</code></td><td>Event: select, open, sort, filter, quick, move, resize, change, cleared. Bisa dirangkai.</td></tr></tbody></table></div>
+</section>
+<section id="c-ColumnMenu" class="sec"><div class="grp">Data</div><h2>Column menu</h2>
+<p class="lead">Callout yang terbuka dari header grid untuk sort kolom atau memfilternya dengan operator dan nilai.</p>
+<figure class="demo">
+<figcaption><span>Klik header kolom mana pun</span><a href="previews/ColumnMenu.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/ColumnMenu.html" title="Preview Column menu" style="height:316px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;p style=&quot;margin:0 0 8px;color:var(--ink-secondary)&quot;&gt;Click a header: sort, choose an operator, type a value, Apply. A filtered column shows a funnel; Clear removes it.&lt;/p&gt;&lt;div class=&quot;msgs&quot; id=&quot;m&quot;&gt;&lt;/div&gt;&lt;div id=&quot;g&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var g=O.grid(document.getElementById(&#x27;g&#x27;),{label:&#x27;Purchase requisitions&#x27;,columns:[{key:&#x27;no&#x27;,label:&#x27;Purchase requisition&#x27;,width:130,link:true},{key:&#x27;name&#x27;,label:&#x27;Name&#x27;,width:330},{key:&#x27;preparer&#x27;,label:&#x27;Preparer&#x27;,width:80},{key:&#x27;project&#x27;,label:&#x27;Project ID&#x27;,width:80},{key:&#x27;status&#x27;,label:&#x27;Status&#x27;,width:80}],rows:[
+{id:&#x27;1&#x27;,no:&#x27;PR26.2362&#x27;,name:&#x27;Renewal Adobe Pro (2 User), Adobe Standard (9 User)&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;2&#x27;,no:&#x27;PR26.2376&#x27;,name:&#x27;Pengelolaan Air Limbah Januari 2027 - Desember 2027&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;3&#x27;,no:&#x27;PR26.2380&#x27;,name:&#x27;Urinal Screen Periode Oktober 2026&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Approved&#x27;},
+{id:&#x27;4&#x27;,no:&#x27;PR26.2383&#x27;,name:&#x27;Renovasi Lantai Bank Mizuho Indonesia&#x27;,preparer:&#x27;Sari&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Rejected&#x27;},
+{id:&#x27;5&#x27;,no:&#x27;PR26.2389&#x27;,name:&#x27;Pengadaan TV untuk Monitoring CCTV&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;In review&#x27;},
+{id:&#x27;6&#x27;,no:&#x27;PR26.2396&#x27;,name:&#x27;Perbaikan Sept 2026 - II&#x27;,preparer:&#x27;Andi&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;7&#x27;,no:&#x27;PR26.2419&#x27;,name:&#x27;Pengadaan Stiker Stick cone&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Draft&#x27;},
+{id:&#x27;8&#x27;,no:&#x27;PR26.2437&#x27;,name:&#x27;Penggantian Part Lampu Martin&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;}],height:210,mark:function(r){return r.status===&#x27;Closed&#x27;||r.status===&#x27;Approved&#x27;},status:function(r){return r.status===&#x27;Rejected&#x27;?&#x27;error&#x27;:r.status===&#x27;Draft&#x27;?&#x27;warn&#x27;:&#x27;&#x27;},onOpen:function(r){O.message(document.getElementById(&#x27;m&#x27;),&#x27;info&#x27;,&#x27;Opening &#x27;+r.no+&#x27;.&#x27;,{timeout:4000})}});
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Tidak ada selain kolom grid; grid yang membukanya. Kolom bisa menetapkan operator default dengan <code>op</code> (default <code>begins</code>).</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Callout: <code>surface</code>, <code>radius-lg</code>, <code>shadow-8</code>, di bawah header dan tetap di dalam viewport.</li><li>Baris "Sort A to Z" dan "Sort Z to A"; arah aktif ditebalkan dan header menampilkan panah. Sort bersifat natural (PR26.2 sebelum PR26.10) dan tidak peka huruf besar-kecil.</li><li>Filter: nama kolom, lalu link operator (contains, does not contain, begins with, is exactly, is not) yang membuka menu kecil, lalu field nilai yang langsung fokus dan terseleksi.</li><li>Apply (primary, juga Enter) memasang filter; nilai kosong menghapusnya. Clear menghapusnya. Header yang difilter menampilkan corong <code>brand</code>. Esc atau klik di luar menutup tanpa perubahan.</li><li>Filter di beberapa kolom digabung (AND) dengan quick filter dan filter view.</li></ul>
+</section>
+<section id="c-QuickFilter" class="sec"><div class="grp">Data</div><h2>Quick filter</h2>
+<p class="lead">Kotak "Filter" di atas grid: mengetik memfilter semua kolom sekaligus, dan sarannya mempersempit teks ke satu kolom.</p>
+<figure class="demo">
+<figcaption><span>Ketik untuk memfilter semua kolom; pilih kolom untuk mempersempit</span><a href="previews/QuickFilter.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/QuickFilter.html" title="Preview Quick filter" style="height:316px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div class=&quot;ob-field&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;div class=&quot;ob-input ob-input--search&quot; id=&quot;q&quot;&gt;&lt;span data-icon=&quot;search&quot;&gt;&lt;/span&gt;&lt;input placeholder=&quot;Filter&quot; aria-label=&quot;Filter&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;msgs&quot; id=&quot;m&quot;&gt;&lt;/div&gt;&lt;div id=&quot;g&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var g=O.grid(document.getElementById(&#x27;g&#x27;),{label:&#x27;Purchase requisitions&#x27;,columns:[{key:&#x27;no&#x27;,label:&#x27;Purchase requisition&#x27;,width:130,link:true},{key:&#x27;name&#x27;,label:&#x27;Name&#x27;,width:330},{key:&#x27;preparer&#x27;,label:&#x27;Preparer&#x27;,width:80},{key:&#x27;project&#x27;,label:&#x27;Project ID&#x27;,width:80},{key:&#x27;status&#x27;,label:&#x27;Status&#x27;,width:80}],rows:[
+{id:&#x27;1&#x27;,no:&#x27;PR26.2362&#x27;,name:&#x27;Renewal Adobe Pro (2 User), Adobe Standard (9 User)&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;2&#x27;,no:&#x27;PR26.2376&#x27;,name:&#x27;Pengelolaan Air Limbah Januari 2027 - Desember 2027&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;3&#x27;,no:&#x27;PR26.2380&#x27;,name:&#x27;Urinal Screen Periode Oktober 2026&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Approved&#x27;},
+{id:&#x27;4&#x27;,no:&#x27;PR26.2383&#x27;,name:&#x27;Renovasi Lantai Bank Mizuho Indonesia&#x27;,preparer:&#x27;Sari&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Rejected&#x27;},
+{id:&#x27;5&#x27;,no:&#x27;PR26.2389&#x27;,name:&#x27;Pengadaan TV untuk Monitoring CCTV&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;In review&#x27;},
+{id:&#x27;6&#x27;,no:&#x27;PR26.2396&#x27;,name:&#x27;Perbaikan Sept 2026 - II&#x27;,preparer:&#x27;Andi&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;7&#x27;,no:&#x27;PR26.2419&#x27;,name:&#x27;Pengadaan Stiker Stick cone&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Draft&#x27;},
+{id:&#x27;8&#x27;,no:&#x27;PR26.2437&#x27;,name:&#x27;Penggantian Part Lampu Martin&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;}],height:200,mark:function(r){return r.status===&#x27;Closed&#x27;||r.status===&#x27;Approved&#x27;},status:function(r){return r.status===&#x27;Rejected&#x27;?&#x27;error&#x27;:r.status===&#x27;Draft&#x27;?&#x27;warn&#x27;:&#x27;&#x27;},onOpen:function(r){O.message(document.getElementById(&#x27;m&#x27;),&#x27;info&#x27;,&#x27;Opening &#x27;+r.no+&#x27;.&#x27;,{timeout:4000})}});O.quickFilter(document.getElementById(&#x27;q&#x27;),g);
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Field pencarian (<code>.ob-input.ob-input--search</code>) dan grid yang dikendalikannya: <code>Orbit.quickFilter(field, grid)</code>.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Saat mengetik, baris yang mengandung teks di kolom mana pun tetap tampil; footer menampilkan jumlahnya.</li><li>Daftar saran terbuka di bawah kotak: <code>Search "x" in &lt;column&gt;</code> untuk setiap kolom. ↑ ↓ berpindah, Enter atau klik mengubah teks menjadi filter "contains" pada kolom itu (header menampilkan corong) dan mengosongkan kotak.</li><li>Esc menutup saran; mengosongkan teks menghapus quick filter. "Clear filters" juga mengosongkan kotak.</li></ul>
+</section>
+<section id="c-MessageBar" class="sec"><div class="grp">Feedback</div><h2>Message bar</h2>
+<p class="lead">Melaporkan hasil sebuah aksi di atas halaman, tepat di bawah action pane.</p>
+<figure class="demo">
+<figcaption><span>Munculkan dan tutup pesan</span><a href="previews/MessageBar.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/MessageBar.html" title="Preview Message bar" style="height:216px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div style=&quot;display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap&quot;&gt;&lt;button class=&quot;ob-btn ob-btn--default&quot; data-t=&quot;info&quot;&gt;Info&lt;/button&gt;&lt;button class=&quot;ob-btn ob-btn--default&quot; data-t=&quot;warning&quot;&gt;Warning&lt;/button&gt;&lt;button class=&quot;ob-btn ob-btn--default&quot; data-t=&quot;error&quot;&gt;Error&lt;/button&gt;&lt;button class=&quot;ob-btn ob-btn--default&quot; data-t=&quot;success&quot;&gt;Success&lt;/button&gt;&lt;/div&gt;&lt;div id=&quot;m&quot; style=&quot;display:grid;gap:4px&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var T={info:&#x27;Purchase requisition PR26.2383 has been submitted to workflow.&#x27;,warning:&#x27;Budget check returned a warning for line 2.&#x27;,error:&#x27;Workflow rejected: vendor is on hold.&#x27;,success:&#x27;Operation completed.&#x27;};
+document.querySelectorAll(&#x27;[data-t]&#x27;).forEach(function(b){b.onclick=function(){var t=b.getAttribute(&#x27;data-t&#x27;);O.message(document.getElementById(&#x27;m&#x27;),t,T[t],{timeout:t===&#x27;error&#x27;?0:6000})}});
+O.message(document.getElementById(&#x27;m&#x27;),&#x27;info&#x27;,T.info);
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p>Kontainer dan panggilan <code>Orbit.message(container, 'info'|'warning'|'error'|'success', text, { timeout })</code>.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Info: <code>info-bg</code> dengan ikon <code>info</code>. Warning: <code>warning-bg</code> dengan ikon <code>warning</code>. Error: <code>danger-bg</code> dengan ikon <code>danger</code> (role alert). Success: <code>surface-gutter</code> dengan ikon <code>success</code>.</li><li>Teks 12px <code>ink</code>, <code>radius-md</code>, tombol tutup di kanan. Pesan terbaru di atas, maksimal tiga sekaligus. Info, warning, dan success bisa hilang sendiri setelah beberapa detik; error tetap sampai ditutup.</li></ul><div class="dd"><div class="dd__do"><b>Lakukan</b><p>Sebutkan apa yang terjadi dan pada record mana: "Purchase requisition PR26.2383 has been submitted to workflow."</p></div><div class="dd__dont"><b>Hindari</b><p>Jangan pakai tanda seru atau emoji.</p></div></div>
+</section>
+<section id="c-Tooltip" class="sec"><div class="grp">Feedback</div><h2>Tooltip</h2>
+<p class="lead">Nama, dan opsional satu kalimat bantuan, untuk sebuah kontrol saat hover atau fokus keyboard.</p>
+<figure class="demo">
+<figcaption><span>Hover atau Tab ke tombol ikon</span><a href="previews/Tooltip.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/Tooltip.html" title="Preview Tooltip" style="height:240px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;div class=&quot;ob-actionpane&quot; style=&quot;display:inline-block&quot;&gt;&lt;div class=&quot;ob-actionpane__bar&quot;&gt;
+&lt;button class=&quot;ob-cmd ob-cmd--icon&quot; aria-label=&quot;Refresh&quot; data-tip=&quot;Refresh&quot; data-tip-desc=&quot;Reload the list from the server.&quot;&gt;&lt;span data-icon=&quot;refresh&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-cmd ob-cmd--icon&quot; aria-label=&quot;Open in Office&quot; data-tip=&quot;Open in Microsoft Office&quot;&gt;&lt;span data-icon=&quot;office&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-cmd ob-cmd--icon&quot; aria-label=&quot;Filter pane&quot; data-tip=&quot;Filter pane&quot; data-tip-desc=&quot;Show more filters.&quot;&gt;&lt;span data-icon=&quot;filter&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p style=&quot;margin:10px 0 0&quot;&gt;&lt;span class=&quot;ob-tooltip&quot;&gt;&lt;strong&gt;Standard view&lt;/strong&gt;Standard view - this is the default view&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+
+})();</code></pre></div>
+</figure>
+<h3>Yang perlu disiapkan</h3><p><code>data-tip="Title"</code> dan opsional <code>data-tip-desc="One sentence."</code> pada elemen, lalu panggil <code>Orbit.tooltips(root)</code> sekali per halaman.</p>
+<h3>Anatomi dan perilaku</h3><ul class="pts"><li>Kartu mengambang: <code>surface</code>, <code>radius-md</code>, <code>shadow-8</code>, teks 12px, judul semibold, lebar maksimal 280px.</li><li>Muncul 450ms setelah pointer diam atau elemen mendapat fokus, di tengah bawah elemen (di atasnya bila dekat tepi bawah, tetap di dalam viewport). Hilang saat mouse keluar, blur, mouse-down, atau Esc. Ditautkan lewat <code>aria-describedby</code>.</li></ul><div class="dd"><div class="dd__do"><b>Lakukan</b><p>Setiap perintah ikon saja wajib punya tooltip. Tulis shortcut di deskripsi: "Create a record (Alt+N)."</p></div></div>
+</section>
+<section id="pola-listpage" class="sec"><div class="grp">Patterns</div><h2>List page</h2>
+<p class="lead">Pola standar untuk menelusuri sekumpulan record, misalnya All sales orders atau All purchase requisitions. Mulai setiap layar daftar dari sini.</p>
+<figure class="demo">
+<figcaption><span>Semua komponen dirangkai menjadi satu list page</span><a href="previews/ListPage.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/ListPage.html" title="Preview List page" style="height:486px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:100%&quot;&gt;
+&lt;header class=&quot;ob-topbar&quot; style=&quot;border-radius:var(--radius-md)&quot;&gt;
+&lt;button class=&quot;ob-topbar__waffle&quot; aria-label=&quot;App launcher&quot; data-tip=&quot;App launcher&quot;&gt;&lt;span data-icon=&quot;waffle&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;span class=&quot;ob-topbar__title&quot;&gt;Orbit&lt;/span&gt;
+&lt;div class=&quot;ob-topbar__search&quot;&gt;&lt;div class=&quot;ob-search&quot; id=&quot;ps&quot;&gt;&lt;span data-icon=&quot;search&quot;&gt;&lt;/span&gt;&lt;input placeholder=&quot;Search for a page&quot; aria-label=&quot;Search for a page&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-topbar__right&quot;&gt;&lt;button class=&quot;ob-chip&quot; id=&quot;co&quot; data-tip=&quot;Legal entity&quot;&gt;MA&lt;/button&gt;
+&lt;button class=&quot;ob-topbar__icon&quot; id=&quot;bell&quot; aria-label=&quot;Notifications&quot; data-tip=&quot;Notifications&quot;&gt;&lt;span data-icon=&quot;bell&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ob-badge&quot;&gt;2&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-topbar__icon&quot; aria-label=&quot;Settings&quot; data-tip=&quot;Settings&quot;&gt;&lt;span data-icon=&quot;gear&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ob-topbar__icon&quot; aria-label=&quot;Help&quot; data-tip=&quot;Help&quot;&gt;&lt;span data-icon=&quot;help&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;span class=&quot;ob-avatar&quot; data-tip=&quot;Admin&quot; data-tip-desc=&quot;Signed in&quot;&gt;AD&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;&lt;div style=&quot;display:flex;margin-top:6px&quot;&gt;&lt;main style=&quot;flex:1;min-width:0&quot;&gt;
+&lt;div class=&quot;ob-actionpane&quot; id=&quot;pane&quot; style=&quot;margin:0 0 6px&quot;&gt;&lt;div class=&quot;ob-actionpane__bar&quot;&gt;&lt;button class=&quot;ob-cmd&quot; id=&quot;new&quot;&gt;&lt;span data-icon=&quot;plus&quot;&gt;&lt;/span&gt;New&lt;/button&gt;&lt;button class=&quot;ob-cmd&quot; id=&quot;del&quot; disabled&gt;&lt;span data-icon=&quot;trash&quot;&gt;&lt;/span&gt;Delete&lt;/button&gt;&lt;span class=&quot;ob-actionpane__sep&quot;&gt;&lt;/span&gt;&lt;button class=&quot;ob-tab&quot; data-flyout=&quot;f1&quot;&gt;Purchase requisition&lt;/button&gt;&lt;button class=&quot;ob-tab&quot; data-flyout=&quot;f2&quot;&gt;Financials&lt;/button&gt;&lt;button class=&quot;ob-tab&quot; data-flyout=&quot;f3&quot;&gt;Options&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout&quot; id=&quot;f1&quot; hidden&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Maintain&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Edit&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Edit in grid&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Actions&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot; disabled&gt;Create request for quotation&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Summary&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Totals&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Copy&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Copy lines&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;History&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot; disabled&gt;Compare to recent version&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-flyout&quot; id=&quot;f2&quot; hidden&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Budget&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Check budget&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Distributions&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Distribute amounts&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-flyout&quot; id=&quot;f3&quot; hidden&gt;&lt;div class=&quot;ob-flyout__group&quot;&gt;&lt;h5&gt;Page options&lt;/h5&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Personalize this page&lt;/button&gt;&lt;button class=&quot;ob-flyout__item&quot;&gt;Export to Excel&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ob-pagehead&quot; style=&quot;padding:0 0 6px&quot;&gt;&lt;div class=&quot;ob-pagehead__caption&quot;&gt;All purchase requisitions&lt;/div&gt;&lt;button class=&quot;ob-viewsel&quot;&gt;Standard view&lt;span data-icon=&quot;chev&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div style=&quot;display:flex;gap:var(--space-2);margin-bottom:6px&quot;&gt;&lt;div class=&quot;ob-input ob-input--search&quot; id=&quot;q&quot;&gt;&lt;span data-icon=&quot;search&quot;&gt;&lt;/span&gt;&lt;input placeholder=&quot;Filter&quot; aria-label=&quot;Filter&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;msgs&quot; id=&quot;m&quot; style=&quot;display:grid;gap:4px&quot;&gt;&lt;/div&gt;&lt;div id=&quot;g&quot;&gt;&lt;/div&gt;&lt;/main&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)}); O.tooltips(document);
+var g=O.grid(document.getElementById(&#x27;g&#x27;),{label:&#x27;Purchase requisitions&#x27;,columns:[{key:&#x27;no&#x27;,label:&#x27;Purchase requisition&#x27;,width:130,link:true},{key:&#x27;name&#x27;,label:&#x27;Name&#x27;,width:330},{key:&#x27;preparer&#x27;,label:&#x27;Preparer&#x27;,width:80},{key:&#x27;project&#x27;,label:&#x27;Project ID&#x27;,width:80},{key:&#x27;status&#x27;,label:&#x27;Status&#x27;,width:80}],rows:[
+{id:&#x27;1&#x27;,no:&#x27;PR26.2362&#x27;,name:&#x27;Renewal Adobe Pro (2 User), Adobe Standard (9 User)&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;2&#x27;,no:&#x27;PR26.2376&#x27;,name:&#x27;Pengelolaan Air Limbah Januari 2027 - Desember 2027&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;3&#x27;,no:&#x27;PR26.2380&#x27;,name:&#x27;Urinal Screen Periode Oktober 2026&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Approved&#x27;},
+{id:&#x27;4&#x27;,no:&#x27;PR26.2383&#x27;,name:&#x27;Renovasi Lantai Bank Mizuho Indonesia&#x27;,preparer:&#x27;Sari&#x27;,project:&#x27;MA003&#x27;,status:&#x27;Rejected&#x27;},
+{id:&#x27;5&#x27;,no:&#x27;PR26.2389&#x27;,name:&#x27;Pengadaan TV untuk Monitoring CCTV&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA003&#x27;,status:&#x27;In review&#x27;},
+{id:&#x27;6&#x27;,no:&#x27;PR26.2396&#x27;,name:&#x27;Perbaikan Sept 2026 - II&#x27;,preparer:&#x27;Andi&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;},
+{id:&#x27;7&#x27;,no:&#x27;PR26.2419&#x27;,name:&#x27;Pengadaan Stiker Stick cone&#x27;,preparer:&#x27;Rizky&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Draft&#x27;},
+{id:&#x27;8&#x27;,no:&#x27;PR26.2437&#x27;,name:&#x27;Penggantian Part Lampu Martin&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA002&#x27;,status:&#x27;Closed&#x27;}],height:190,mark:function(r){return r.status===&#x27;Closed&#x27;||r.status===&#x27;Approved&#x27;},status:function(r){return r.status===&#x27;Rejected&#x27;?&#x27;error&#x27;:r.status===&#x27;Draft&#x27;?&#x27;warn&#x27;:&#x27;&#x27;},onOpen:function(r){O.message(document.getElementById(&#x27;m&#x27;),&#x27;info&#x27;,&#x27;Opening &#x27;+r.no+&#x27;.&#x27;,{timeout:4000})}});O.quickFilter(document.getElementById(&#x27;q&#x27;),g);O.actionPane(document.getElementById(&#x27;pane&#x27;));
+g.on(&#x27;select&#x27;,function(s){document.getElementById(&#x27;del&#x27;).disabled=!s.length});
+var n=2470;document.getElementById(&#x27;new&#x27;).onclick=function(){n++;g.addRow({id:&#x27;n&#x27;+n,no:&#x27;PR26.&#x27;+n,name:&#x27;New purchase requisition&#x27;,preparer:&#x27;Widia&#x27;,project:&#x27;MA001&#x27;,status:&#x27;Draft&#x27;},true);O.message(document.getElementById(&#x27;m&#x27;),&#x27;success&#x27;,&#x27;Purchase requisition PR26.&#x27;+n+&#x27; created.&#x27;,{timeout:4000})};
+document.getElementById(&#x27;del&#x27;).onclick=function(){var ids=g.selection().map(function(r){return r.id});g.removeRows(ids);document.getElementById(&#x27;del&#x27;).disabled=true;O.message(document.getElementById(&#x27;m&#x27;),&#x27;success&#x27;,ids.length+&#x27; deleted.&#x27;,{timeout:4000})};
+})();</code></pre></div>
+</figure>
+<h3>Layout</h3><ul class="pts">
+<li>Top bar (<code>h-topbar</code>) selebar penuh; gutter nav kiri dan gutter page-tools kanan (<code>w-gutter</code> masing-masing) di <code>surface-gutter</code>.</li>
+<li>Area utama di <code>surface-canvas</code>: action pane di atas (margin <code>space-1</code>), message bar di bawahnya, lalu konten dengan inset <code>space-2_5</code> dari gutter.</li>
+<li>Page header (caption dan menu view), lalu baris filter: quick filter, lalu lookup berlabel dengan jarak <code>space-2</code>, dan link Clear filters.</li>
+<li>Grid mengisi sisa tinggi, scroll di dalam dirinya dengan header sticky, dan menampilkan jumlah record di bawah.</li>
+<li>Gutter kanan: filter pane (checkbox status dengan jumlah) dan related information (ringkasan record terpilih, atau total dari multi-seleksi) terbuka sebagai side pane 260px; hanya satu yang terbuka.</li></ul>
+<h3>Wiring</h3><ul class="pts">
+<li>Seleksi mengaktifkan Delete, Workflow, dan item flyout yang bergantung pada seleksi.</li>
+<li>New menambah baris draft dan memilihnya. Delete meminta konfirmasi lewat dialog lebih dulu.</li>
+<li>Setiap perintah melaporkan hasilnya lewat message bar.</li>
+<li>Perubahan sort, filter, kolom, atau filter status menandai view sebagai belum disimpan.</li></ul>
+<p>Halaman detail memakai shell dan action pane yang sama, dengan field dikelompokkan di bawah judul seksi yang bisa dilipat dalam gaya <code>label</code>.</p>
+</section>
+<section id="pola-dialog" class="sec"><div class="grp">Patterns</div><h2>Dialog konfirmasi</h2>
+<p class="lead">Perintah destruktif selalu meminta konfirmasi. Dialog memakai <code>shadow-64</code>, <code>radius-lg</code>, dan tombol No mendapat fokus lebih dulu agar Enter tidak menghapus secara tidak sengaja. Dialog belum ada di bundle; CSS-nya diambil dari demo interaksi.</p>
+<figure class="demo">
+<figcaption><span>Klik Delete untuk membuka dialog</span><a href="previews/Dialog.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="previews/Dialog.html" title="Preview Dialog" style="height:220px" loading="lazy"></iframe>
+<div class="code"><div class="code__bar" role="tablist"><button role="tab" aria-selected="true" data-i="0">HTML</button><button role="tab" aria-selected="false" data-i="1">JavaScript</button><button class="copy" type="button">Copy</button></div><pre><code>&lt;div class=&quot;ob&quot; id=&quot;root&quot; style=&quot;padding:12px;background:var(--surface-canvas);min-height:200px;position:relative&quot;&gt;
+&lt;div class=&quot;ob-actionpane&quot; style=&quot;display:inline-block&quot;&gt;&lt;div class=&quot;ob-actionpane__bar&quot;&gt;
+&lt;button class=&quot;ob-cmd&quot; id=&quot;del&quot;&gt;&lt;span data-icon=&quot;trash&quot;&gt;&lt;/span&gt;Delete&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;m&quot; style=&quot;display:grid;gap:4px;margin-top:8px&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;dialogHost&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><pre hidden><code>(function(){ var O=window.Orbit;
+document.querySelectorAll(&#x27;[data-icon]&#x27;).forEach(function(s){s.outerHTML=O.icon(s.getAttribute(&#x27;data-icon&#x27;),s.className||&#x27;&#x27;)});
+var del=document.getElementById(&#x27;del&#x27;), host=document.getElementById(&#x27;dialogHost&#x27;);
+function confirmDelete(no){
+  host.innerHTML=&#x27;&lt;div class=&quot;dialog-back&quot;&gt;&lt;div class=&quot;dialog&quot; role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;dlgT&quot;&gt;&#x27;+
+    &#x27;&lt;h2 id=&quot;dlgT&quot;&gt;Delete &#x27;+O.esc(no)+&#x27;?&lt;/h2&gt;&lt;p&gt;This removes the requisition from the list.&lt;/p&gt;&#x27;+
+    &#x27;&lt;div class=&quot;dialog__actions&quot;&gt;&lt;button class=&quot;ob-btn ob-btn--primary&quot; data-yes&gt;Yes&lt;/button&gt;&#x27;+
+    &#x27;&lt;button class=&quot;ob-btn ob-btn--default&quot; data-no&gt;No&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  var close=function(){host.innerHTML=&#x27;&#x27;;del.focus()};
+  host.querySelector(&#x27;[data-yes]&#x27;).onclick=function(){close();O.message(document.getElementById(&#x27;m&#x27;),&#x27;success&#x27;,&#x27;Purchase requisition &#x27;+no+&#x27; deleted.&#x27;,{timeout:5000})};
+  host.querySelector(&#x27;[data-no]&#x27;).onclick=close;
+  host.querySelector(&#x27;.dialog-back&#x27;).addEventListener(&#x27;keydown&#x27;,function(e){if(e.key===&#x27;Escape&#x27;)close()});
+  host.querySelector(&#x27;[data-no]&#x27;).focus(); /* No is focused first */
+}
+del.onclick=function(){confirmDelete(&#x27;PR26.2383&#x27;)};
+})();</code></pre></div>
+</figure>
+<div class="code"><div class="code__bar"><span class="code__t">CSS dialog</span><button class="copy" type="button">Copy</button></div><pre><code>.dialog-back{position:absolute;inset:0;background:rgba(0,0,0,.28);display:grid;place-items:center;z-index:50}
+.dialog{width:min(360px,90%);background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-64);padding:16px;display:grid;gap:10px}
+.dialog h2{margin:0;font-size:16px;font-weight:600}
+.dialog p{margin:0}
+.dialog__actions{display:flex;gap:6px;justify-content:flex-end}
+</code></pre></div>
+</section>
+<section id="pola-interaksi" class="sec"><div class="grp">Patterns</div><h2>Aturan interaksi</h2>
+<p class="lead">Aturan yang sama berlaku di setiap layar, jadi pengguna cukup belajar sekali.</p>
+<div class="scroll"><table class="t stack"><thead><tr><th>Topik</th><th>Aturan</th></tr></thead><tbody><tr><td>Hover</td><td><code>surface-hover</code> di belakang perintah, baris, header, item menu, dan item nav.</td></tr><tr><td>Fokus</td><td>Input: border <code>brand</code> plus ring dalam 1px. Tombol perintah, header, item menu: outline 1px <code>ink</code>. Tombol primary: ring 1px <code>on-brand</code> di dalam. Baris aktif grid: outline 1px <code>ink</code>. Jangan hapus fokus tanpa pengganti.</td></tr><tr><td>Seleksi</td><td>Baris berisi <code>brand-tint</code> dengan bar <code>brand</code> 3px di kiri dan lingkaran <code>brand</code> terisi. Klik memilih satu; Ctrl/⌘-klik atau lingkaran untuk toggle; Shift-klik untuk rentang; Ctrl/⌘+A memilih semua.</td></tr><tr><td>Membuka record</td><td>Hanya <code>link</code> pada key field yang membuka record (juga double-click atau Enter pada baris).</td></tr><tr><td>Sort dan filter</td><td>Klik header membuka Column menu. Filter digabung; header yang difilter menampilkan corong <code>brand</code>; footer grid menghitung record dan filter; hasil kosong menawarkan Clear filters.</td></tr><tr><td>Kolom</td><td>Seret header untuk memindah (garis <code>brand</code> 2px menandai posisi), seret tepi kanan untuk mengubah lebar, double-click tepi untuk menyesuaikan isi.</td></tr><tr><td>Popup</td><td>Menu, lookup, column menu, dan saran: satu dalam satu waktu, di bawah trigger dan tetap di dalam jendela. ↓ membuka, ↑ ↓ Home End berpindah, Enter memilih, Esc menutup dan mengembalikan fokus, klik di luar menutup.</td></tr><tr><td>Tooltip</td><td>450ms setelah hover atau fokus, di setiap kontrol ikon saja, lengkap dengan shortcut.</td></tr><tr><td>View</td><td>Perubahan sort, filter, atau kolom memberi asterisk <code>brand</code> pada nama view sampai disimpan atau view lain dipilih.</td></tr><tr><td>Perintah nonaktif</td><td>Tetap di tempat dalam <code>ink-disabled</code>; perintah yang butuh seleksi aktif saat ada baris terpilih.</td></tr><tr><td>Perintah destruktif</td><td>Minta konfirmasi lewat dialog (<code>shadow-64</code>, tombol No terfokus lebih dulu). Setiap perintah melaporkan hasilnya lewat message bar.</td></tr></tbody></table></div>
+<h3>Keyboard</h3>
+<div class="scroll"><table class="t keys"><thead><tr><th>Tombol</th><th>Aksi</th></tr></thead><tbody><tr><td><kbd>Alt+N</kbd></td><td>New (record baru)</td></tr><tr><td><kbd>Alt+Delete</kbd></td><td>Delete baris terpilih, dengan dialog konfirmasi</td></tr><tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd></td><td>Pindah antar baris grid. Shift memperluas seleksi, Ctrl pindah tanpa memilih</td></tr><tr><td><kbd>Space</kbd></td><td>Toggle baris aktif dalam seleksi</td></tr><tr><td><kbd>Enter</kbd></td><td>Buka record aktif (sama dengan double-click)</td></tr><tr><td><kbd>Ctrl/⌘+A</kbd></td><td>Pilih semua baris yang terlihat</td></tr><tr><td><kbd>↓</kbd> <span>pada tombol menu atau lookup</span></td><td>Membuka popup; panah berpindah, Enter memilih, Esc menutup</td></tr></tbody></table></div>
+</section>
+<section id="demo" class="sec"><div class="grp">Patterns</div><h2>Demo interaksi</h2>
+<p class="lead">List page purchase requisition yang berfungsi penuh dengan data contoh. Checklist di bawah aplikasi tercentang otomatis setiap kali sebuah interaksi dicoba. Tidak ada yang disimpan; muat ulang untuk reset.</p>
+<figure class="demo demo--full"><figcaption><span>Coba sort, filter, geser kolom, seleksi, Alt+N, Alt+Delete</span><a href="demo.html" target="_blank" rel="noopener">Buka di tab baru</a></figcaption>
+<iframe src="demo.html" title="Demo interaksi Orbit" style="height:1180px" loading="lazy"></iframe></figure>
+</section>
+<footer>Dokumentasi Orbit 1.0 untuk tim developer. Sumber: paket Orbit Design System dan demo interaksi. Data di semua contoh adalah sampel.</footer>
+</div>
+</main>
+</div>
+<div class="toast ob" id="toast" aria-live="polite"></div>
+<script src="orbit/bundle.js"></script>
+<script>
+{
+const O = window.Orbit;
+const ICONS = ['waffle','search','plus','trash','flow','chev','chevr','back','home','star','clock','board','list','filter','info','gear','help','bell','check','xcircle','okcircle','warn','up','down','menu','print','office','refresh','expand','close','grip'];
+const SEARCH = [{"id": "mulai", "label": "Instalasi", "group": "Memulai"}, {"id": "prinsip", "label": "Prinsip dan konten", "group": "Memulai"}, {"id": "warna", "label": "Warna", "group": "Foundations"}, {"id": "tipografi", "label": "Tipografi", "group": "Foundations"}, {"id": "spacing", "label": "Spacing dan ukuran", "group": "Foundations"}, {"id": "ikon", "label": "Ikon", "group": "Foundations"}, {"id": "c-TopBar", "label": "Top bar", "group": "Komponen"}, {"id": "c-NavPane", "label": "Nav pane", "group": "Komponen"}, {"id": "c-ActionPane", "label": "Action pane", "group": "Komponen"}, {"id": "c-CommandButton", "label": "Command button", "group": "Komponen"}, {"id": "c-Button", "label": "Button", "group": "Komponen"}, {"id": "c-Menu", "label": "Menu", "group": "Komponen"}, {"id": "c-TextField", "label": "Text field dan lookup", "group": "Komponen"}, {"id": "c-PageHeader", "label": "Page header", "group": "Komponen"}, {"id": "c-Grid", "label": "Grid", "group": "Komponen"}, {"id": "c-ColumnMenu", "label": "Column menu", "group": "Komponen"}, {"id": "c-QuickFilter", "label": "Quick filter", "group": "Komponen"}, {"id": "c-MessageBar", "label": "Message bar", "group": "Komponen"}, {"id": "c-Tooltip", "label": "Tooltip", "group": "Komponen"}, {"id": "pola-listpage", "label": "List page", "group": "Pola"}, {"id": "pola-dialog", "label": "Dialog konfirmasi", "group": "Pola"}, {"id": "pola-interaksi", "label": "Aturan interaksi", "group": "Pola"}, {"id": "demo", "label": "Demo interaksi", "group": "Pola"}];
+const toast = document.getElementById('toast');
+const say = (type, text) => O ? O.message(toast, type, text, { timeout: 2600 }) : null;
+async function copy(text, what) {
+  try { await navigator.clipboard.writeText(text); say('success', 'Disalin: ' + what + '.'); }
+  catch (e) { say('warning', 'Browser menolak akses clipboard. Pilih teksnya lalu salin manual.'); }
+}
+if (O) {
+  document.querySelectorAll('[data-icon]').forEach(s => { s.outerHTML = O.icon(s.getAttribute('data-icon'), s.className || ''); });
+  document.getElementById('icons').innerHTML = ICONS.map(n => `<button type="button" data-copy="Orbit.icon('${n}')" data-tip="${n}" data-tip-desc="Klik untuk menyalin Orbit.icon('${n}')">${O.icon(n)}<span>${n}</span></button>`).join('');
+  O.tooltips(document);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[role=tab]');
+  if (t) {
+    const box = t.closest('.code'); const i = +t.dataset.i;
+    box.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b === t));
+    box.querySelectorAll('pre').forEach((p, j) => p.hidden = j !== i);
+    return;
+  }
+  const c = e.target.closest('.copy');
+  if (c) { const pre = [...c.closest('.code').querySelectorAll('pre')].find(p => !p.hidden); copy(pre.textContent, 'kode'); return; }
+  const d = e.target.closest('[data-copy]');
+  if (d) { copy(d.dataset.copy, d.dataset.copy); return; }
+  const f = e.target.closest('.cpf');
+  if (f) {
+    fetch(f.dataset.f).then(r => r.text()).then(t => copy(t, 'isi ' + f.dataset.f)).catch(() => say('error', 'File ' + f.dataset.f + ' tidak bisa dibaca.'));
+  }
+});
+/* sidebar: active section and mobile toggle */
+const nav = document.getElementById('nav');
+const links = [...nav.querySelectorAll('a')];
+const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+const spy = new IntersectionObserver(es => {
+  es.forEach(en => { if (en.isIntersecting) { links.forEach(a => a.classList.remove('on')); const a = byId[en.target.id]; if (a) { a.classList.add('on'); if (a.scrollIntoViewIfNeeded) a.scrollIntoViewIfNeeded(false); } } });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('.sec, #top').forEach(s => spy.observe(s));
+const menuBtn = document.getElementById('menuBtn');
+menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+/* search in the top bar, using Orbit's own menu */
+const q = document.getElementById('dsq');
+const go = id => { location.hash = id; q.value = ''; q.blur(); };
+function matches() {
+  const v = q.value.trim().toLowerCase();
+  if (!v) return [];
+  const sec = SEARCH.filter(s => (s.label + ' ' + s.id + ' ' + s.group).toLowerCase().includes(v)).map(s => ({ label: s.label, hint: s.group, onSelect: () => go(s.id) }));
+  const toks = [...document.querySelectorAll('.sw')].map(b => b.querySelector('.sw__n').textContent).filter(n => n.includes(v)).slice(0, 6).map(n => ({ label: '--' + n, hint: 'Warna', onSelect: () => go('warna') }));
+  const all = sec.concat(toks);
+  return all.length ? all : [{ label: 'Tidak ada hasil untuk "' + q.value.trim() + '"', disabled: true }];
+}
+function openSearch(focus) { if (!O) return; O.closePopup && O.closePopup(); const m = matches(); if (m.length) O.openMenu(document.getElementById('ds'), m, { restoreFocus: false }, focus); }
+q.addEventListener('input', () => openSearch(false));
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); openSearch(true); }
+  else if (e.key === 'Enter') { const m = matches().filter(x => x.onSelect); if (m[0]) { O.closePopup && O.closePopup(); m[0].onSelect(); } }
+  else if (e.key === 'Escape') { O.closePopup && O.closePopup(); q.value = ''; }
+});
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); q.focus(); } });
+}
+</script>
+</body>
+</html>

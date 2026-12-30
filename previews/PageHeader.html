@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit PageHeader preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div class="ob-pagehead" style="padding:0"><div class="ob-pagehead__caption">All purchase requisitions</div>
+<button class="ob-viewsel" id="v" data-tip="Standard view" data-tip-desc="Standard view - this is the default view"><span id="vn">Standard view</span><span id="vd" style="color:var(--brand)"></span><span data-icon="chev"></span></button></div>
+<button class="ob-linkbtn" id="ch" style="margin-top:10px">Change a filter (marks the view as unsaved)</button>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+var cur='Standard view',v=document.getElementById('v');O.menu(v,function(){return [{heading:'Views'}].concat(['Standard view','My open requisitions'].map(function(x){return{label:x,checked:x===cur,onSelect:function(){cur=x;document.getElementById('vn').textContent=x;document.getElementById('vd').textContent='';v.setAttribute('data-tip',x)}}})).concat([{separator:true},{label:'Save',disabled:!document.getElementById('vd').textContent,onSelect:function(){document.getElementById('vd').textContent=''}},{label:'Save as…'}])});
+document.getElementById('ch').onclick=function(){document.getElementById('vd').textContent='*'};
+})();
+</script>
+
+</body></html>

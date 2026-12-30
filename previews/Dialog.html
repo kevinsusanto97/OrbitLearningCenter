@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Dialog preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}.dialog-back{position:absolute;inset:0;background:rgba(0,0,0,.28);display:grid;place-items:center;z-index:50}.dialog{width:min(360px,90%);background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-64);padding:16px;display:grid;gap:10px}.dialog h2{margin:0;font-size:16px;font-weight:600}.dialog p{margin:0}.dialog__actions{display:flex;gap:6px;justify-content:flex-end}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:200px;position:relative">
+<div class="ob-actionpane" style="display:inline-block"><div class="ob-actionpane__bar">
+<button class="ob-cmd" id="del"><span data-icon="trash"></span>Delete</button></div></div>
+<div id="m" style="display:grid;gap:4px;margin-top:8px"></div>
+<div id="dialogHost"></div>
+</div>
+<script>
+(function(){ var O=window.Orbit;
+document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=O.icon(s.getAttribute('data-icon'),s.className||'')});
+var del=document.getElementById('del'), host=document.getElementById('dialogHost');
+function confirmDelete(no){
+  host.innerHTML='<div class="dialog-back"><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT">'+
+    '<h2 id="dlgT">Delete '+O.esc(no)+'?</h2><p>This removes the requisition from the list.</p>'+
+    '<div class="dialog__actions"><button class="ob-btn ob-btn--primary" data-yes>Yes</button>'+
+    '<button class="ob-btn ob-btn--default" data-no>No</button></div></div></div>';
+  var close=function(){host.innerHTML='';del.focus()};
+  host.querySelector('[data-yes]').onclick=function(){close();O.message(document.getElementById('m'),'success','Purchase requisition '+no+' deleted.',{timeout:5000})};
+  host.querySelector('[data-no]').onclick=close;
+  host.querySelector('.dialog-back').addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  host.querySelector('[data-no]').focus(); /* No is focused first */
+}
+del.onclick=function(){confirmDelete('PR26.2383')};
+})();
+</script>
+</body></html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji logo Orbit</title>
+<meta name="claude:search" content="Test kit for three Orbit logo candidates: a brick-red open O with a sparkle, an orange open O with two rising chevrons, and the same chevron O in an orange-to-violet-to-blue gradient. Both are shown side by side in the same real settings (white and dark backgrounds, app top bar, browser tab favicon, login screen, purchase order header, email), with a blind mode, swap button, a ready-to-copy questionnaire and a test method. Written in Indonesian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* A/B kit: two columns that always show the same setting at the same size */
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.ctl label{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2);margin-left:8px}
+.ctl input{width:18px;height:18px;accent-color:var(--ink)}
+.ab{display:grid;grid-template-columns:130px repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;margin:0;border-bottom:1px solid var(--line);padding:16px 0}
+.ab__h{position:sticky;top:56px;z-index:5;background:#fff;padding:10px 0;border-bottom:1px solid var(--line2)}
+.ab__h div{font:700 18px var(--f-head);display:flex;align-items:center;gap:8px}
+.ab__h small{font:500 12px var(--f-text);color:var(--ink2)}
+.ab__l{font-size:14px;font-weight:600}
+.ab__l span{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.cell{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center;min-height:150px;background:#fff}
+.k{background:#201f1e;border-color:#201f1e}
+.lw{display:flex;align-items:center;gap:6px;font:800 38px/1 var(--f-head);letter-spacing:-.04em;color:var(--ink)}
+.lw svg{width:58px;height:58px;flex:none}
+.lw small{display:block;font:500 11px/1.2 var(--f-text);letter-spacing:0;color:#4d4d4f;margin-top:4px}
+.vB .lw span{color:#0b5ca2}
+.vC .lw span{color:var(--ink)}
+.vC .login{background:radial-gradient(300px 160px at 80% 0%,#ffd9c7,rgba(255,217,199,0)),radial-gradient(300px 200px at 0% 100%,#dde4ff,rgba(221,228,255,0)),#fbf9ff}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.pal span{display:grid;gap:2px;font:12px var(--f-mono);color:var(--ink2)}.pal i{width:64px;height:40px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.k .lw,.k .lw span,.k .lw small{color:#fff}
+.tb{width:100%;align-self:start}
+.tb__bar{height:33px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font:600 12px var(--f-text)}
+.tb__bar svg{width:20px;height:20px}
+.tb__bar .chip{margin-left:auto;border-radius:4px;padding:0 6px;font-size:11px;line-height:19px;background:#fff}
+.tb__body{padding:12px;font-size:12px;color:var(--ink2);background:#faf9f8;height:90px}
+.tb__body b{display:block;font:600 18px var(--f-head);color:var(--ink);margin-bottom:4px}
+.tab{width:100%;align-self:start;background:#dfe3e8;padding:8px 8px 0}
+.tab__t{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px 8px 0 0;width:210px;max-width:100%;height:34px;padding:0 10px;font:12px var(--f-text);color:var(--ink)}
+.tab__t svg{width:16px;height:16px;flex:none}
+.tab__t span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tab__u{background:#fff;height:110px;border-top:1px solid #eee;padding:8px 10px;font-size:12px;color:var(--ink3)}
+.login{width:100%;height:100%;display:grid;place-items:center;padding:20px}
+.login form{background:#fff;border-radius:10px;padding:18px;width:min(230px,100%);box-shadow:0 0 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.12);display:grid;gap:8px;font-size:11px}
+.login .lw{font-size:22px}.login .lw svg{width:32px;height:32px}.login .lw small{font-size:9px}
+.login i{display:block;height:24px;border:1px solid #8a8886;border-radius:4px}
+.login b{height:28px;border-radius:4px;color:#fff;display:grid;place-items:center;font-weight:600}
+.vA .login{background:radial-gradient(300px 160px at 80% 0%,#f8d6c8,rgba(248,214,200,0)),#fdf8f5}
+.vB .login{background:radial-gradient(300px 160px at 80% 0%,#fde0c8,rgba(253,224,200,0)),#fff8f1}
+.paper{width:calc(100% - 28px);margin:14px;background:#fff;padding:14px;box-shadow:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.1);font-size:10.5px;font-variant-numeric:tabular-nums;align-self:start}
+.paper header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid}
+.paper .lw{font-size:18px}.paper .lw svg{width:26px;height:26px}.paper .lw small{font-size:8px}
+.paper h4{margin:0;font:700 12px var(--f-head);text-align:right}
+.paper h4 small{display:block;font:500 9.5px var(--f-text);color:var(--ink2)}
+.paper div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0}
+.phone{display:grid;grid-template-columns:repeat(4,48px);gap:14px;padding:18px;background:linear-gradient(160deg,#3a4a5e,#1d2633);border-radius:12px;width:100%;height:100%;place-content:center}
+.phone span{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.18)}
+.phone .me{display:grid;place-items:center}
+.phone .me svg{width:34px;height:34px;--c:#fff}
+.q{counter-reset:q;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;max-width:80ch}
+.q li{counter-increment:q;border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 52px;position:relative;font-size:14.5px}
+.q li::before{content:counter(q);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--soft);font:600 13px/24px var(--f-text);text-align:center}
+.q li span{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+details.org{margin-top:20px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;max-width:80ch;font-size:14px}
+details.org summary{cursor:pointer;font-weight:600}
+body.blind .nm{display:none}
+@media (max-width:1000px){.ab{grid-template-columns:repeat(3,minmax(0,1fr))}.ab__l{grid-column:1/-1}.ab__h .ab__sp{display:none}.lw{font-size:26px}.lw svg{width:40px;height:40px}}
+@media (max-width:760px){.ab__h .ab__sp{display:none}.paper header{flex-direction:column}.paper h4{text-align:left}.ab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ab__l{grid-column:1/-1}.ab__h div{font-size:15px}.lw{font-size:26px}.lw svg{width:40px;height:40px}.phone{grid-template-columns:repeat(3,40px);gap:10px}.phone span{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="34.6" cy="13.4" r="6.5" fill="currentColor" style="stroke:var(--gap,#fff)" stroke-width="3.5"/></symbol>
+ <defs><linearGradient id="gB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9e3219"/><stop offset=".55" stop-color="#bf4123"/><stop offset="1" stop-color="#f08a5d"/></linearGradient><linearGradient id="gA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f15a22"/><stop offset="1" stop-color="#f7941d"/></linearGradient><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8659"/><stop offset=".5" stop-color="#9c79c9"/><stop offset="1" stop-color="#4f5bff"/></linearGradient></defs>
+ <symbol id="v1" viewBox="0 0 64 64"><path d="M47.58 31.05A19 19 0 1 1 29.66 16.01" fill="none" style="stroke:var(--c,url(#gB))" stroke-width="9" stroke-linecap="round"/><path d="M44.43 7.61Q46.63 14.41 53.43 16.61Q46.63 18.81 44.43 25.61Q42.23 18.81 35.43 16.61Q42.23 14.41 44.43 7.61Z" style="fill:var(--c,url(#gB))"/></symbol>
+ <symbol id="v1b" viewBox="0 0 64 64"><path d="M47.58 31.05A19 19 0 1 1 29.66 16.01" fill="none" style="stroke:var(--c,url(#gB))" stroke-width="9" stroke-linecap="round"/><circle cx="44.43" cy="16.61" r="6.5" style="fill:var(--c,url(#gB))"/></symbol>
+ <symbol id="v2" viewBox="0 0 64 64"><path d="M47.58 31.05A19 19 0 1 1 29.66 16.01" fill="none" style="stroke:var(--c,url(#gA))" stroke-width="9" stroke-linecap="round"/><g fill="none" style="stroke:var(--c,url(#gA))" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M39.4 14.5L46.4 9.5L53.4 14.5"/><path d="M39.4 23L46.4 18L53.4 23"/></g></symbol>
+<symbol id="v3" viewBox="0 0 64 64"><g fill="none" stroke-width="9"><path d="M47.58 31.05A19 19 0 0 1 47.93 33.33" style="stroke:var(--c,#fe865b)"/><path d="M47.81 32.34A19 19 0 0 1 48.00 34.63" style="stroke:var(--c,#fb8660)"/><path d="M47.95 33.64A19 19 0 0 1 47.98 35.94" style="stroke:var(--c,#f88664)"/><path d="M48.00 34.94A19 19 0 0 1 47.87 37.24" style="stroke:var(--c,#f58669)"/><path d="M47.96 36.25A19 19 0 0 1 47.67 38.53" style="stroke:var(--c,#f2866d)"/><path d="M47.83 37.55A19 19 0 0 1 47.38 39.81" style="stroke:var(--c,#f08670)"/><path d="M47.61 38.84A19 19 0 0 1 47.01 41.06" style="stroke:var(--c,#ed8674)"/><path d="M47.30 40.11A19 19 0 0 1 46.55 42.29" style="stroke:var(--c,#ea8678)"/><path d="M46.90 41.36A19 19 0 0 1 46.00 43.48" style="stroke:var(--c,#e7867b)"/><path d="M46.42 42.58A19 19 0 0 1 45.38 44.63" style="stroke:var(--c,#e4867f)"/><path d="M45.86 43.76A19 19 0 0 1 44.68 45.73" style="stroke:var(--c,#e28682)"/><path d="M45.22 44.90A19 19 0 0 1 43.90 46.78" style="stroke:var(--c,#df8686)"/><path d="M44.50 45.99A19 19 0 0 1 43.06 47.78" style="stroke:var(--c,#dc8589)"/><path d="M43.71 47.03A19 19 0 0 1 42.15 48.72" style="stroke:var(--c,#d9858c)"/><path d="M42.85 48.01A19 19 0 0 1 41.17 49.59" style="stroke:var(--c,#d7858f)"/><path d="M41.92 48.93A19 19 0 0 1 40.14 50.39" style="stroke:var(--c,#d48592)"/><path d="M40.93 49.79A19 19 0 0 1 39.05 51.12" style="stroke:var(--c,#d18495)"/><path d="M39.88 50.57A19 19 0 0 1 37.92 51.78" style="stroke:var(--c,#ce8498)"/><path d="M38.79 51.29A19 19 0 0 1 36.74 52.35" style="stroke:var(--c,#cc849b)"/><path d="M37.64 51.92A19 19 0 0 1 35.53 52.84" style="stroke:var(--c,#c9839e)"/><path d="M36.46 52.48A19 19 0 0 1 34.29 53.25" style="stroke:var(--c,#c683a1)"/><path d="M35.24 52.95A19 19 0 0 1 33.02 53.57" style="stroke:var(--c,#c382a3)"/><path d="M33.99 53.33A19 19 0 0 1 31.74 53.80" style="stroke:var(--c,#c182a6)"/><path d="M32.72 53.63A19 19 0 0 1 30.44 53.95" style="stroke:var(--c,#be81a9)"/><path d="M31.43 53.84A19 19 0 0 1 29.13 54.00" style="stroke:var(--c,#bb81ac)"/><path d="M30.12 53.97A19 19 0 0 1 27.82 53.96" style="stroke:var(--c,#b880ae)"/><path d="M28.82 54.00A19 19 0 0 1 26.52 53.84" style="stroke:var(--c,#b680b1)"/><path d="M27.51 53.94A19 19 0 0 1 25.23 53.62" style="stroke:var(--c,#b37fb4)"/><path d="M26.21 53.79A19 19 0 0 1 23.96 53.32" style="stroke:var(--c,#b07fb6)"/><path d="M24.92 53.56A19 19 0 0 1 22.71 52.93" style="stroke:var(--c,#ae7eb9)"/><path d="M23.66 53.23A19 19 0 0 1 21.49 52.45" style="stroke:var(--c,#ab7dbb)"/><path d="M22.42 52.82A19 19 0 0 1 20.31 51.90" style="stroke:var(--c,#a87dbe)"/><path d="M21.20 52.33A19 19 0 0 1 19.17 51.26" style="stroke:var(--c,#a57cc0)"/><path d="M20.03 51.75A19 19 0 0 1 18.07 50.54" style="stroke:var(--c,#a37bc3)"/><path d="M18.90 51.09A19 19 0 0 1 17.03 49.75" style="stroke:var(--c,#a07ac5)"/><path d="M17.82 50.36A19 19 0 0 1 16.04 48.90" style="stroke:var(--c,#9d79c8)"/><path d="M16.79 49.55A19 19 0 0 1 15.12 47.97" style="stroke:var(--c,#9b79ca)"/><path d="M15.81 48.68A19 19 0 0 1 14.26 46.99" style="stroke:var(--c,#9978cb)"/><path d="M14.90 47.74A19 19 0 0 1 13.47 45.94" style="stroke:var(--c,#9778cd)"/><path d="M14.06 46.74A19 19 0 0 1 12.75 44.85" style="stroke:var(--c,#9577cf)"/><path d="M13.29 45.69A19 19 0 0 1 12.11 43.71" style="stroke:var(--c,#9277d0)"/><path d="M12.59 44.58A19 19 0 0 1 11.55 42.53" style="stroke:var(--c,#9076d2)"/><path d="M11.97 43.43A19 19 0 0 1 11.08 41.31" style="stroke:var(--c,#8e76d3)"/><path d="M11.43 42.24A19 19 0 0 1 10.69 40.06" style="stroke:var(--c,#8c75d5)"/><path d="M10.98 41.01A19 19 0 0 1 10.38 38.79" style="stroke:var(--c,#8a74d6)"/><path d="M10.61 39.76A19 19 0 0 1 10.16 37.50" style="stroke:var(--c,#8874d8)"/><path d="M10.32 38.48A19 19 0 0 1 10.04 36.20" style="stroke:var(--c,#8673d9)"/><path d="M10.13 37.19A19 19 0 0 1 10.00 34.89" style="stroke:var(--c,#8472db)"/><path d="M10.02 35.88A19 19 0 0 1 10.05 33.58" style="stroke:var(--c,#8272dc)"/><path d="M10.00 34.58A19 19 0 0 1 10.20 32.28" style="stroke:var(--c,#7f71de)"/><path d="M10.08 33.27A19 19 0 0 1 10.43 31.00" style="stroke:var(--c,#7d70df)"/><path d="M10.24 31.97A19 19 0 0 1 10.75 29.73" style="stroke:var(--c,#7b70e1)"/><path d="M10.50 30.69A19 19 0 0 1 11.15 28.48" style="stroke:var(--c,#796fe2)"/><path d="M10.84 29.43A19 19 0 0 1 11.64 27.27" style="stroke:var(--c,#776ee4)"/><path d="M11.26 28.19A19 19 0 0 1 12.22 26.10" style="stroke:var(--c,#756de5)"/><path d="M11.77 26.99A19 19 0 0 1 12.87 24.96" style="stroke:var(--c,#736ce7)"/><path d="M12.36 25.82A19 19 0 0 1 13.60 23.88" style="stroke:var(--c,#706ce8)"/><path d="M13.04 24.70A19 19 0 0 1 14.40 22.84" style="stroke:var(--c,#6e6bea)"/><path d="M13.78 23.62A19 19 0 0 1 15.27 21.87" style="stroke:var(--c,#6c6aeb)"/><path d="M14.60 22.60A19 19 0 0 1 16.20 20.95" style="stroke:var(--c,#6a69ed)"/><path d="M15.49 21.64A19 19 0 0 1 17.20 20.11" style="stroke:var(--c,#6868ee)"/><path d="M16.44 20.75A19 19 0 0 1 18.25 19.33" style="stroke:var(--c,#6667f0)"/><path d="M17.45 19.92A19 19 0 0 1 19.36 18.63" style="stroke:var(--c,#6466f1)"/><path d="M18.51 19.16A19 19 0 0 1 20.51 18.00" style="stroke:var(--c,#6165f3)"/><path d="M19.63 18.47A19 19 0 0 1 21.69 17.46" style="stroke:var(--c,#5f64f4)"/><path d="M20.79 17.87A19 19 0 0 1 22.92 17.00" style="stroke:var(--c,#5d63f6)"/><path d="M21.99 17.34A19 19 0 0 1 24.17 16.62" style="stroke:var(--c,#5b62f7)"/><path d="M23.22 16.90A19 19 0 0 1 25.45 16.34" style="stroke:var(--c,#5961f9)"/><path d="M24.48 16.55A19 19 0 0 1 26.74 16.13" style="stroke:var(--c,#575ffa)"/><path d="M25.76 16.28A19 19 0 0 1 28.04 16.02" style="stroke:var(--c,#545efb)"/><path d="M27.05 16.10A19 19 0 0 1 29.35 16.00" style="stroke:var(--c,#525dfd)"/><path d="M28.36 16.01A19 19 0 0 1 29.66 16.01" style="stroke:var(--c,#505cfe)"/></g><circle cx="47.58" cy="31.05" r="4.5" style="fill:var(--c,#ff8659)"/><circle cx="29.66" cy="16.01" r="4.5" style="fill:var(--c,#4f5bff)"/><g fill="none" style="stroke:var(--c,#4f5bff)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M39.4 14.5L46.4 9.5L53.4 14.5"/><path d="M39.4 23L46.4 18L53.4 23"/></g></symbol>
+</svg>
+<header class="hd">
+ <a class="logo" href="index.html" style="color:var(--brand)"><svg><use href="#mk"/></svg><b style="color:var(--ink)">orbit</b></a>
+ <nav class="tabs" aria-label="Panduan"><a href="design.html">Design Guideline</a><a href="brand.html" class="on">Brand Guideline</a><a href="learning.html">Learning Center</a></nav>
+</header>
+<main>
+<div class="hero"><div class="inner">
+ <span class="tag tag--b">Uji logo · 11 Desember 2026</span>
+ <h1 style="margin-top:12px">Uji logo Orbit: A, B, dan C</h1>
+ <p>Tiga kandidat logo ditampilkan berdampingan di tempat yang sama persis: latar putih dan gelap, top bar, tab browser, layar login, dokumen PO, dan ikon di ponsel. Tunjukkan halaman ini ke responden dalam mode buta, lalu minta mereka mengisi kuesioner di bawah.</p>
+ <div class="ctl">
+  <button class="btn" type="button" id="swap">Geser urutan logo</button>
+  <label><input type="checkbox" id="blind" checked> Mode buta (sembunyikan nama konsep)</label>
+ </div>
+</div></div>
+
+<div class="inner">
+ <div class="ab ab__h"><div class="ab__sp"></div><div id="h0"></div><div id="h1"></div><div id="h2"></div></div>
+ <div id="rows"></div>
+
+ <section id="kuesioner" class="sec">
+  <h2>Kuesioner</h2>
+  <p class="lead">Delapan pertanyaan, sekitar tiga menit per orang. Salin ke Google Forms atau Microsoft Forms. Sebut kandidat sebagai "Logo kiri", "Logo tengah", dan "Logo kanan" sesuai tampilan di layar responden.</p>
+  <button class="btn" type="button" data-copy="#qtext">Salin kuesioner</button>
+  <ol class="q">
+   <li>Lihat salah satu logo selama 5 detik, lalu tutup layar. Kata pertama apa yang terlintas?<span>Jawaban singkat. Bagi responden menjadi tiga kelompok; tiap kelompok melihat satu logo.</span></li>
+   <li>Logo mana yang lebih Anda pilih untuk sistem yang Anda pakai setiap hari?<span>Pilihan: Logo kiri / Logo tengah / Logo kanan</span></li>
+   <li>Seberapa profesional kesan logo ini?<span>Skala 1–5, untuk ketiga logo</span></li>
+   <li>Seberapa modern kesan logo ini?<span>Skala 1–5, untuk ketiga logo</span></li>
+   <li>Seberapa mudah Anda mengenali logo ini di tab browser dan top bar?<span>Skala 1–5, untuk ketiga logo</span></li>
+   <li>Seberapa terasa logo ini sebagai bagian dari Astra Property?<span>Skala 1–5, untuk ketiga logo</span></li>
+   <li>Apa alasan utama pilihan Anda di pertanyaan 2?<span>Jawaban singkat</span></li>
+   <li>Peran dan perusahaan Anda<span>Pilihan: Finance, Procurement, Sales, Gudang, Manajemen, IT, lainnya. Lalu nama PT.</span></li>
+  </ol>
+<template id="qtext">Uji logo Orbit
+
+1. Lihat salah satu logo selama 5 detik, lalu tutup layar. Kata pertama apa yang terlintas? (jawaban singkat)
+2. Logo mana yang lebih Anda pilih untuk sistem yang Anda pakai setiap hari? (Logo kiri / Logo tengah / Logo kanan)
+3. Seberapa profesional kesan logo ini? (skala 1-5, untuk logo kiri, tengah, dan kanan)
+4. Seberapa modern kesan logo ini? (skala 1-5, untuk logo kiri, tengah, dan kanan)
+5. Seberapa mudah Anda mengenali logo ini di tab browser dan top bar? (skala 1-5, untuk logo kiri, tengah, dan kanan)
+6. Seberapa terasa logo ini sebagai bagian dari Astra Property? (skala 1-5, untuk logo kiri, tengah, dan kanan)
+7. Apa alasan utama pilihan Anda di pertanyaan 2? (jawaban singkat)
+8. Peran Anda: Finance / Procurement / Sales / Gudang / Manajemen / IT / Lainnya. Nama PT: (jawaban singkat)</template>
+ </section>
+
+ <section id="metode" class="sec">
+  <h2>Cara menjalankan</h2>
+  <ul class="pts">
+   <li><b>Responden:</b> 20–30 calon pengguna Orbit dari beberapa PT dan peran. Jangan libatkan tim yang membuat logo.</li>
+   <li><b>Urutan:</b> bagi responden menjadi tiga kelompok sama besar. Tekan "Geser urutan logo" sekali per kelompok supaya tiap kandidat pernah berada di kiri, tengah, dan kanan, lalu catat urutan yang dilihat tiap responden.</li>
+   <li><b>Mode buta:</b> biarkan menyala. Jangan sebut nama konsep, siapa pembuatnya, atau mana yang direkomendasikan.</li>
+   <li><b>Keputusan:</b> pilih logo yang dipilih minimal 45% responden di pertanyaan 2 dan unggul 10 poin dari posisi kedua. Kalau lebih tipis dari itu, pakai skor pertanyaan 5 (mudah dikenali) sebagai penentu, karena logo ini akan paling sering dilihat di ukuran kecil.</li>
+   <li><b>Waktu:</b> satu minggu cukup. Kirim rekap jawabannya ke thread ini, dan saya bantu mengolahnya.</li>
+  </ul>
+  <details class="org"><summary>Untuk penyelenggara: kandidat yang diuji</summary><p style="margin:8px 0 0">Kandidat A adalah konsep <b>1A Sparkle</b> (baru, gradien brick #bf4123). Kandidat B adalah konsep <b>2A Chevron satelit</b> (perpaduan ASPRO, oranye #f15a22, wordmark biru #0b5ca2). Kandidat C memakai bentuk 2A dengan <b>palet Dawn</b> yang dipadatkan menjadi tiga warna: sunrise #ff8659, orchid #9c79c9, dan iris #4f5bff. Gradien logo memakai ketiganya; warna solid UI adalah iris (teks putih 4,9:1); wordmark dan latar gelap memakai ink netral. Tampilan di halaman ini memakai warna tema masing-masing arah, termasuk top bar dan tombol, supaya yang diuji adalah keseluruhan arah brand, bukan simbolnya saja. Detail konsep ada di <a href="brand.html#logo">Brand Guideline, bagian Logo</a>.</p></details>
+ </section>
+ <footer>Orbit · Uji A/B logo · <a href="brand.html#logo">Kembali ke Brand Guideline</a></footer>
+</div>
+</main>
+<script>
+{
+  const V = {
+    A: { id: 'v1', name: '1A Sparkle', col: '#bf4123', chip: '#bf4123', word: '' },
+    B: { id: 'v2', name: '2A Chevron satelit', col: '#f15a22', chip: '#f15a22', word: '<small>by Astra Property</small>' },
+    C: { id: 'v3', name: '2A dengan palet Dawn', col: '#4f5bff', chip: '#4f5bff', word: '<small>by Astra Property</small>', icon: 'linear-gradient(135deg,#ff8659,#9c79c9 50%,#4f5bff)' }
+  };
+  const mark = (v, solid) => '<svg' + (solid ? ' style="--c:' + solid + '"' : '') + '><use href="#' + v.id + '"/></svg>';
+  const lock = v => '<div class="lw">' + mark(v) + '<span>orbit' + v.word + '</span></div>';
+  const lockSolid = (v, c) => '<div class="lw">' + mark(v, c) + '<span>orbit' + v.word + '</span></div>';
+  const ROWS = [
+    ['Logo utama', 'Di atas putih', v => '<div class="cell">' + lock(v) + '</div>'],
+    ['Latar gelap', 'Satu warna putih', v => '<div class="cell k' + (v.dark ? ' vCk' : '') + '">' + lockSolid(v, '#fff') + '</div>'],
+    ['Top bar aplikasi', 'Ukuran simbol 20px', v => '<div class="cell"><div class="tb"><div class="tb__bar" style="background:' + v.col + '">' + mark(v, '#fff') + 'Orbit<span class="chip" style="color:' + v.col + '">MA</span></div><div class="tb__body"><b>All purchase requisitions</b>PR26.2383 · Pengadaan TV untuk Monitoring CCTV</div></div></div>'],
+    ['Tab browser', 'Favicon 16px', v => '<div class="cell"><div class="tab"><div class="tab__t">' + mark(v, v.col) + '<span>All purchase requisitions · Orbit</span></div><div class="tab__u">orbit.aspro.co.id/procurement</div></div></div>'],
+    ['Layar login', 'Logo di kartu masuk', v => '<div class="cell"><div class="login"><form>' + lock(v) + '<i></i><i></i><b style="background:' + v.col + '">Sign in</b></form></div></div>'],
+    ['Dokumen PO', 'Kepala dokumen cetak', v => '<div class="cell"><div class="paper"><header style="border-color:' + v.col + '">' + lock(v) + '<h4>PURCHASE ORDER<small>Pesanan Pembelian · PO26.00417</small></h4></header><div><span>TV LED 55" × 4</span><span>33.600.000</span></div><div><span>Bracket dinding × 4</span><span>1.400.000</span></div><div><b>Total (IDR)</b><b>35.000.000</b></div></div></div>'],
+    ['Ikon di ponsel', 'Di antara aplikasi lain', v => '<div class="cell" style="background:none;border:0"><div class="phone"><span></span><span></span><span class="me" style="background:' + (v.icon || v.col) + '">' + mark(v, '#fff') + '</span><span></span><span></span><span></span><span></span><span></span></div></div>']
+  ];
+  let order = ['A', 'B', 'C'];
+  const SIDES = ['kiri', 'tengah', 'kanan'];
+  const rows = document.getElementById('rows');
+  function render() {
+    rows.innerHTML = ROWS.map(([t, d, f]) => '<div class="ab"><div class="ab__l">' + t + '<span>' + d + '</span></div>' + order.map(k => '<div class="v' + k + '">' + f(V[k]) + '</div>').join('') + '</div>').join('');
+    for (const el of rows.querySelectorAll('.ab>div:not(.ab__l)')) el.style.display = 'grid';
+    order.forEach((k, i) => { document.getElementById('h' + i).innerHTML = 'Logo ' + SIDES[i] + ' <small class="nm">· Kandidat ' + k + ', ' + V[k].name + '</small>'; });
+  }
+  render();
+  document.getElementById('swap').addEventListener('click', () => { order.push(order.shift()); render(); });
+  const blind = document.getElementById('blind');
+  const setBlind = () => document.body.classList.toggle('blind', blind.checked);
+  blind.addEventListener('change', setBlind); setBlind();
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit CommandButton preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div class="ob-actionpane" style="display:inline-block"><div class="ob-actionpane__bar">
+<button class="ob-cmd" data-tip="New" data-tip-desc="Alt+N"><span data-icon="plus"></span>New</button><button class="ob-cmd" id="wf"><span data-icon="flow"></span>Workflow<span data-icon="chev" class="dd"></span></button><button class="ob-cmd" disabled><span data-icon="print"></span>Print</button><button class="ob-cmd ob-cmd--icon" aria-label="Refresh" data-tip="Refresh"><span data-icon="refresh"></span></button></div></div>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+O.menu(document.getElementById('wf'),[{label:'Submit'},{label:'Recall',disabled:true},{label:'Approve',disabled:true},{separator:true},{label:'View history'}]);
+})();
+</script>
+
+</body></html>

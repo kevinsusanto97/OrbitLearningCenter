@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Learning Center</title>
+<meta name="claude:search" content="Learning Center for Orbit ERP users: a catalogue of SOPs and step-by-step guides grouped by module (getting started, Procure to Pay, Order to Cash, General Ledger), each marked as planned or written, plus a standard SOP template to copy. Written in Indonesian, quiet docs-site styling with a brick-red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0 0}
+.mod{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.mod:hover{background:var(--soft2)}
+.mod svg{width:40px;height:40px;margin-bottom:6px}
+.mod b{font:600 16px var(--f-head)}
+.mod span{font-size:13px;color:var(--ink2)}
+.list{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line)}
+.list code{background:none;padding:0;color:var(--ink2)}
+.list b{font-weight:600;font-size:15px}
+.list p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+.tpl{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tpl__bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.tpl pre{margin:0;padding:16px 18px;background:var(--soft2);font:13px/1.6 var(--f-mono);overflow:auto;white-space:pre-wrap}
+@media (max-width:600px){.list li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="34.6" cy="13.4" r="6.5" fill="currentColor" style="stroke:var(--gap,#fff)" stroke-width="3.5"/></symbol></svg>
+<header class="hd">
+ <a class="logo" href="index.html" style="color:var(--brand)"><svg><use href="#mk"/></svg><b style="color:var(--ink)">orbit</b></a>
+ <nav class="tabs" aria-label="Panduan"><a href="design.html">Design Guideline</a><a href="brand.html">Brand Guideline</a><a href="learning.html" class="on" aria-current="page">Learning Center</a></nav>
+</header>
+<div class="wrap">
+<nav class="nav" aria-label="Isi Learning Center">
+ <div class="nav__g">Learning Center</div>
+ <ul><li><a href="#top">Beranda</a></li><li><a href="#mulai">Memulai</a></li><li><a href="#p2p">Procure to Pay</a></li><li><a href="#o2c">Order to Cash</a></li><li><a href="#gl">General Ledger</a></li></ul>
+ <div class="nav__g">Untuk penulis</div>
+ <ul><li><a href="#template">Template SOP</a></li><li><a href="#cara">Cara menulis</a></li></ul>
+</nav>
+<main>
+<div class="hero" id="top"><div class="inner">
+ <span class="tag">Kerangka · materi sedang disusun</span>
+ <h1 style="margin-top:12px">Learning Center</h1>
+ <p>SOP dan panduan langkah demi langkah untuk memakai Orbit, disusun per proses bisnis. Setiap panduan menjawab satu pertanyaan: bagaimana saya menyelesaikan pekerjaan ini di Orbit?</p>
+ <div class="mods">
+  <a class="mod" href="#mulai"><svg viewBox="0 0 56 56" fill="none" stroke="#201f1e" stroke-width="2" stroke-linecap="round"><circle cx="28" cy="28" r="16"/><circle cx="39.3" cy="16.7" r="5" fill="#bf4123" stroke="#fff" stroke-width="3"/></svg><b>Memulai</b><span>4 panduan</span></a>
+  <a class="mod" href="#p2p"><svg viewBox="0 0 56 56" fill="none" stroke="#201f1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20l14-8 14 8v16l-14 8-14-8z"/><path d="M10 20l14 8 14-8M24 28v16"/><circle cx="42" cy="40" r="8" fill="#bf4123" stroke="#bf4123"/></svg><b>Procure to Pay</b><span>6 panduan</span></a>
+  <a class="mod" href="#o2c"><svg viewBox="0 0 56 56" fill="none" stroke="#201f1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="26" height="34" rx="3"/><path d="M14 20h14M14 27h14M14 34h8"/><circle cx="40" cy="38" r="9" fill="#bf4123" stroke="#bf4123"/></svg><b>Order to Cash</b><span>5 panduan</span></a>
+  <a class="mod" href="#gl"><svg viewBox="0 0 56 56" fill="none" stroke="#201f1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="10" width="34" height="36" rx="3"/><path d="M9 20h34M26 10v36"/><circle cx="43" cy="42" r="6" fill="#bf4123" stroke="#bf4123"/></svg><b>General Ledger</b><span>5 panduan</span></a>
+ </div>
+</div></div>
+<div class="inner">
+<section id="mulai" class="sec"><h2>Memulai</h2><p class="lead">Dasar yang dipakai di semua modul.</p><ul class="list" id="l-mulai"></ul></section>
+<section id="p2p" class="sec"><h2>Procure to Pay</h2><p class="lead">Dari permintaan barang sampai pembayaran ke vendor.</p><ul class="list" id="l-p2p"></ul></section>
+<section id="o2c" class="sec"><h2>Order to Cash</h2><p class="lead">Dari pesanan pelanggan sampai pembayaran diterima.</p><ul class="list" id="l-o2c"></ul></section>
+<section id="gl" class="sec"><h2>General Ledger</h2><p class="lead">Struktur akun dan proses akuntansi per PT.</p><ul class="list" id="l-gl"></ul></section>
+
+<section id="template" class="sec">
+ <h2>Template SOP</h2>
+ <p class="lead">Semua SOP memakai tujuh bagian yang sama, supaya pengguna tahu di mana mencari langkah dan siapa yang bertanggung jawab.</p>
+ <div class="tpl"><div class="tpl__bar">Template SOP Orbit<button class="btn" type="button" data-copy="#sop" style="height:30px">Salin</button></div><pre id="sop">SOP-[MODUL]-[NO] · [Judul: kata kerja + objek, mis. "Membuat purchase requisition"]
+Versi 1.0 · Pemilik: [nama/jabatan] · Berlaku sejak: [tanggal]
+
+1. Tujuan
+   Satu kalimat: hasil yang dicapai bila SOP ini diikuti.
+
+2. Ruang lingkup
+   PT yang berlaku, kapan SOP dipakai, dan kapan tidak.
+
+3. Peran
+   | Peran | Tanggung jawab |
+   | Requester | ... |
+   | Approver | ... |
+
+4. Sebelum mulai
+   Data atau akses yang harus sudah ada (mis. vendor sudah terdaftar).
+
+5. Langkah di Orbit
+   1. Buka [menu > submenu].
+   2. Pilih [perintah] di action pane.
+   3. Isi field [nama field]: [aturan pengisian].
+   ...
+   Hasil: [status yang terlihat, mis. "In review"].
+
+6. Kontrol dan pengecualian
+   Batas nilai, approval berjenjang, apa yang dilakukan bila ditolak.
+
+7. Referensi
+   Kebijakan terkait, SOP sebelum dan sesudahnya, istilah di Glosarium.</pre></div>
+</section>
+
+<section id="cara" class="sec">
+ <h2>Cara menulis</h2>
+ <ul class="pts">
+  <li>Satu SOP untuk satu tugas. Kalau langkahnya lebih dari 12, pecah menjadi dua SOP.</li>
+  <li>Tulis nama menu, perintah, dan field persis seperti di layar (bahasa Inggris), dalam tanda kutip atau tebal.</li>
+  <li>Selebihnya bahasa Indonesia yang jelas, mengikuti <a href="brand.html#voice">voice dan tone Orbit</a> dan <a href="brand.html#istilah">Glosarium</a>.</li>
+  <li>Sertakan tangkapan layar hanya untuk langkah yang membingungkan, dengan data contoh, bukan data asli.</li>
+  <li>Ubah status panduan di daftar ini dari "Direncanakan" menjadi "Siap" saat sudah ditinjau pemilik proses.</li>
+ </ul>
+</section>
+<footer>Orbit Learning Center · Kerangka 11 Desember 2026 · <a href="index.html">Kembali ke beranda</a></footer>
+</div>
+</main>
+</div>
+<script>
+{
+  const G = {
+    mulai: [['UMUM-01','Masuk ke Orbit dan memilih PT','Login, ganti perusahaan (legal entity), dan profil pengguna.'],['UMUM-02','Navigasi dan list page','Menu, workspace, membuka record, dan menyimpan view.'],['UMUM-03','Mencari dan memfilter data','Quick filter, filter kolom, dan mengekspor ke Excel.'],['UMUM-04','Workflow dan approval','Mengirim, menyetujui, menolak, dan melacak status.']],
+    p2p: [['P2P-01','Membuat purchase requisition','Mengajukan permintaan barang atau jasa sampai dikirim ke workflow.'],['P2P-02','Menyetujui purchase requisition','Memeriksa, menyetujui, atau mengembalikan permintaan.'],['P2P-03','Membuat purchase order dari requisition','Mengubah PR yang disetujui menjadi PO ke vendor.'],['P2P-04','Mencatat product receipt','Penerimaan barang di gudang terhadap PO.'],['P2P-05','Mencatat vendor invoice','Faktur vendor dan pencocokan dengan PO dan penerimaan.'],['P2P-06','Membayar vendor','Proposal pembayaran sampai posting jurnal pembayaran.']],
+    o2c: [['O2C-01','Membuat sales order','Pesanan pelanggan, harga, dan diskon.'],['O2C-02','Mengirim barang','Picking, packing slip, dan pengiriman.'],['O2C-03','Membuat customer invoice','Faktur pelanggan dari sales order.'],['O2C-04','Mencatat pembayaran pelanggan','Penerimaan pembayaran dan penyelesaian faktur.'],['O2C-05','Memantau piutang','Umur piutang dan tindak lanjut penagihan.']],
+    gl: [['GL-01','Membaca chart of accounts','Akun utama dan cara memilih akun yang benar.'],['GL-02','Mengisi financial dimension','Cabang, departemen, dan proyek pada transaksi.'],['GL-03','Membuat dan memposting jurnal umum','General journal dari draf sampai posting.'],['GL-04','Tutup periode bulanan','Checklist tutup buku per PT.'],['GL-05','Membuka tahun fiskal baru','Periode fiskal dan saldo awal.']]
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  for (const k in G) {
+    const el = document.getElementById('l-' + k);
+    if (el) el.innerHTML = G[k].map(([id, t, d]) => '<li><code>' + esc(id) + '</code><div><b>' + esc(t) + '</b><p>' + esc(d) + '</p></div><span class="tag">Direncanakan</span></li>').join('');
+  }
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>

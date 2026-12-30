@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit ColumnMenu preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<p style="margin:0 0 8px;color:var(--ink-secondary)">Click a header: sort, choose an operator, type a value, Apply. A filtered column shows a funnel; Clear removes it.</p><div class="msgs" id="m"></div><div id="g"></div>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+var g=O.grid(document.getElementById('g'),{label:'Purchase requisitions',columns:[{key:'no',label:'Purchase requisition',width:130,link:true},{key:'name',label:'Name',width:330},{key:'preparer',label:'Preparer',width:80},{key:'project',label:'Project ID',width:80},{key:'status',label:'Status',width:80}],rows:[
+{id:'1',no:'PR26.2362',name:'Renewal Adobe Pro (2 User), Adobe Standard (9 User)',preparer:'Widia',project:'',status:'Closed'},
+{id:'2',no:'PR26.2376',name:'Pengelolaan Air Limbah Januari 2027 - Desember 2027',preparer:'Widia',project:'MA003',status:'Closed'},
+{id:'3',no:'PR26.2380',name:'Urinal Screen Periode Oktober 2026',preparer:'Rizky',project:'MA001',status:'Approved'},
+{id:'4',no:'PR26.2383',name:'Renovasi Lantai Bank Mizuho Indonesia',preparer:'Sari',project:'MA003',status:'Rejected'},
+{id:'5',no:'PR26.2389',name:'Pengadaan TV untuk Monitoring CCTV',preparer:'Widia',project:'MA003',status:'In review'},
+{id:'6',no:'PR26.2396',name:'Perbaikan Sept 2026 - II',preparer:'Andi',project:'MA002',status:'Closed'},
+{id:'7',no:'PR26.2419',name:'Pengadaan Stiker Stick cone',preparer:'Rizky',project:'MA001',status:'Draft'},
+{id:'8',no:'PR26.2437',name:'Penggantian Part Lampu Martin',preparer:'Widia',project:'MA002',status:'Closed'}],height:210,mark:function(r){return r.status==='Closed'||r.status==='Approved'},status:function(r){return r.status==='Rejected'?'error':r.status==='Draft'?'warn':''},onOpen:function(r){O.message(document.getElementById('m'),'info','Opening '+r.no+'.',{timeout:4000})}});
+})();
+</script>
+
+</body></html>

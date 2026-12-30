@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit ActionPane preview</title>
+<link rel="stylesheet" href="../orbit/tokens.css"><link rel="stylesheet" href="../orbit/bundle.css">
+<style>html,body{margin:0;background:var(--surface-canvas);min-height:100%}body{overflow-x:auto}</style>
+</head><body>
+<script src="../orbit/bundle.js"></script>
+<div class="ob" id="root" style="padding:12px;background:var(--surface-canvas);min-height:100%">
+<div class="ob-actionpane" id="pane"><div class="ob-actionpane__bar">
+<button class="ob-cmd ob-cmd--icon" aria-label="Back" data-tip="Back"><span data-icon="back"></span></button>
+<button class="ob-cmd" data-tip="New" data-tip-desc="Create a record (Alt+N)."><span data-icon="plus"></span>New</button>
+<button class="ob-cmd" disabled><span data-icon="trash"></span>Delete</button>
+<button class="ob-cmd" id="wf"><span data-icon="flow"></span>Workflow<span data-icon="chev" class="dd"></span></button>
+<button class="ob-cmd">Print</button><span class="ob-actionpane__sep"></span>
+<button class="ob-tab" data-flyout="f1">Purchase requisition</button><button class="ob-tab" data-flyout="f2">Financials</button><button class="ob-tab" data-flyout="f3">Options</button>
+<button class="ob-cmd ob-cmd--icon" aria-label="Search actions" data-tip="Search for an action"><span data-icon="search"></span></button><span class="ob-actionpane__spacer"></span>
+<button class="ob-cmd ob-cmd--icon" aria-label="Refresh" data-tip="Refresh"><span data-icon="refresh"></span></button></div><div class="ob-flyout" id="f1" hidden><div class="ob-flyout__group"><h5>Maintain</h5><button class="ob-flyout__item">Edit</button><button class="ob-flyout__item">Edit in grid</button><button class="ob-flyout__item">Cancel</button></div><div class="ob-flyout__group"><h5>Actions</h5><button class="ob-flyout__item" disabled>Create request for quotation</button></div><div class="ob-flyout__group"><h5>Summary</h5><button class="ob-flyout__item">Totals</button></div><div class="ob-flyout__group"><h5>Copy</h5><button class="ob-flyout__item">Copy</button><button class="ob-flyout__item">Copy lines</button></div><div class="ob-flyout__group"><h5>History</h5><button class="ob-flyout__item" disabled>Compare to recent version</button></div></div>
+<div class="ob-flyout" id="f2" hidden><div class="ob-flyout__group"><h5>Budget</h5><button class="ob-flyout__item">Check budget</button></div><div class="ob-flyout__group"><h5>Distributions</h5><button class="ob-flyout__item">Distribute amounts</button></div></div>
+<div class="ob-flyout" id="f3" hidden><div class="ob-flyout__group"><h5>Page options</h5><button class="ob-flyout__item">Personalize this page</button><button class="ob-flyout__item">Export to Excel</button></div></div></div>
+</div>
+<script>
+(function(){ var O=window.Orbit; if(!O) return; document.querySelectorAll('[data-icon]').forEach(function(s){s.outerHTML=Orbit.icon(s.getAttribute('data-icon'),s.className||'')}); O.tooltips(document);
+O.actionPane(document.getElementById('pane'));O.menu(document.getElementById('wf'),[{label:'Submit'},{label:'Recall',disabled:true},{separator:true},{label:'View history'}]);
+})();
+</script>
+
+</body></html>
